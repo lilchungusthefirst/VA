@@ -1,0 +1,46 @@
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class Hands : MonoBehaviour
+{
+    private InputSystem_Actions controls;
+    [SerializeField]public Transform obj;
+    private float reset = 1f;
+    private float start = 0f;
+    public 
+    public Material hand_active;
+    public Material hand_inactive;
+    void Awake()
+    {
+        controls = new InputSystem_Actions();
+        
+    }
+    
+    void OnEnable() => controls.Enable();
+    void OnDisable() => controls.Disable();
+    void Update()
+    {
+        if (controls.Pbody.Left.IsPressed())
+        {
+            obj.GetChild(1).GetComponent<MeshRenderer>().material = hand_active;
+        }
+        else
+        {
+            obj.GetChild(1).GetComponent<MeshRenderer>().material = hand_inactive;
+        }
+        if (controls.Pbody.Right.IsPressed())
+        {
+            obj.GetChild(0).GetComponent<MeshRenderer>().material = hand_active;
+        }
+        else
+        {
+            obj.GetChild(0).GetComponent<MeshRenderer>().material = hand_inactive;
+        }
+        /*if (controls.Pbody.Left.IsPressed()&& )
+        {
+            
+        }*/
+    }
+    
+}
