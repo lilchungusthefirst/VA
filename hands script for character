@@ -1,46 +1,46 @@
-using Unity.VisualScripting;
+
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Hands : MonoBehaviour
 {
     private InputSystem_Actions controls;
     [SerializeField]public Transform obj;
-    private float reset = 1f;
-    private float start = 0f;
-    public 
     public Material hand_active;
     public Material hand_inactive;
+    public bool clmb = false;
+    private bool activity = false;
     void Awake()
     {
         controls = new InputSystem_Actions();
+        controls.Enable();
         
     }
-    
-    void OnEnable() => controls.Enable();
-    void OnDisable() => controls.Disable();
+    void OnDisable()
+    {
+        if (controls != null)
+        {
+            controls.Disable();
+        }
+    }
     void Update()
     {
-        if (controls.Pbody.Left.IsPressed())
-        {
-            obj.GetChild(1).GetComponent<MeshRenderer>().material = hand_active;
-        }
-        else
-        {
-            obj.GetChild(1).GetComponent<MeshRenderer>().material = hand_inactive;
-        }
-        if (controls.Pbody.Right.IsPressed())
-        {
-            obj.GetChild(0).GetComponent<MeshRenderer>().material = hand_active;
-        }
-        else
-        {
-            obj.GetChild(0).GetComponent<MeshRenderer>().material = hand_inactive;
-        }
-        /*if (controls.Pbody.Left.IsPressed()&& )
-        {
-            
-        }*/
+        //dieser teil von dem update loop ist von gemini inspiriert/half mit debugging
+        bool pressed = controls.Pbody.Left.IsPressed();
+        activity = pressed;
+        Material currentMat = pressed ? hand_active : hand_inactive;
+        obj.GetChild(0).GetComponent<MeshRenderer>().material = currentMat;
+        obj.GetChild(1).GetComponent<MeshRenderer>().material = currentMat;
+        ActivateHitbox(activity);
+    }
+    public void ActivateHitbox(bool state)
+    {
+        obj.GetChild(2).gameObject.SetActive(state);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        clmb = other.gameObject.layer == LayerMask.NameToLayer("cimable");
+        Debug.Log(clmb);
     }
     
 }
