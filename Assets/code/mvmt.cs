@@ -92,7 +92,6 @@ public class mvmt : MonoBehaviour
     }
     void Climbing()
     {
-        Debug.Log("testing");
         yRotation -= MouseY;
         cam.transform.localRotation = Quaternion.Euler(yRotation,freelookxRotation ,0f);
        // cam.transform.localRotation = Quaternion.Euler(yRotation,0f ,0f);
