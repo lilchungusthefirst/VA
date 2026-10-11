@@ -1,0 +1,1 @@
+Glacier_Studio.exr is the Blender bundled studio environment by Greg Zaal / Poly Haven, supplied under CC0. It is used only as a local reflection preview; replace it with your Alpine scene reflections for game use.
