@@ -16,7 +16,6 @@ public class mvmt : MonoBehaviour
     private float freelookxRotation = 0f;
     private float MouseX;
     private float MouseY;
-    private int x = 4;
     
     [Header("hand script")]
     public Hands handsScript;
@@ -66,7 +65,6 @@ public class mvmt : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(x *Time.deltaTime);
         Vector2 lookInput = controls.Pbody.Look.ReadValue<Vector2>();
         MouseX = lookInput.x * sens * Time.deltaTime;
         MouseY = lookInput.y * sens * Time.deltaTime;

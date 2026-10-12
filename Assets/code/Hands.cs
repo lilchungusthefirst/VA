@@ -1,6 +1,7 @@
 
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Hands : MonoBehaviour
 {
@@ -17,7 +18,12 @@ public class Hands : MonoBehaviour
     [Header("climbing")]
     public float climbSpeed;
     public float maxwallLookAngle;
+    public float stamina = 100.0f;
+    public float staminaRegen = 1;
+    private float max_stamina = 100.0f;
+    private float climbStaminaCost = 0.05f;
     private float wallLookAngle;
+    
     
     public bool wallcheck ;
     private RaycastHit wallHit;
@@ -40,6 +46,7 @@ public class Hands : MonoBehaviour
     void Update()
     {
         climbcheck();
+        Debug.Log(stamina);
         
     }
     public void ActivateHitbox(bool state)
@@ -60,10 +67,18 @@ public class Hands : MonoBehaviour
        obj.GetChild(1).GetComponent<MeshRenderer>().material = currentMat;
        if (pressed)
        {
-           wallcheck = Physics.SphereCast(transform.position, sphere_radius, Player.forward ,out wallHit, distance, wallmask);
+           wallcheck = Physics.SphereCast(transform.position, sphere_radius, Player.forward ,out wallHit, distance, wallmask) && stamina != 0;
            wallLookAngle = Vector3.Angle(obj.forward, - wallHit.normal);
        }
        else wallcheck = false;
-       
+
+       if (!wallcheck)
+       {
+           if (stamina <= max_stamina - 0.01)
+           {
+               stamina += staminaRegen;
+           }
+       }
+       else stamina -= climbStaminaCost;
    }
 }
