@@ -1071,6 +1071,7 @@ MonoBehaviour:
   maxwallLookAngle: 0
   stamina: 100
   staminaRegen: 1
+  Stamina_full: {fileID: 806218423}
   wallcheck: 0
 --- !u!54 &1173046287
 Rigidbody:
