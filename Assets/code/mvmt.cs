@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[DefaultExecutionOrder(-100)]
 public class mvmt : MonoBehaviour
 {
     private InputSystem_Actions controls;
@@ -23,11 +24,14 @@ public class mvmt : MonoBehaviour
     [Header("speeds of actions")]
     public float speed = 10f;
     public float climbingSpeed = 0.5f;
+    public float sprintMultiplier = 1.5f;
+    public bool IsRunning => isActiveAndEnabled && controls != null && moveInput.sqrMagnitude > 0.01f && (handsScript == null || !handsScript.IsClimbing) && (controls.Pbody.Sprint.IsPressed() || (Keyboard.current != null && Keyboard.current.rightShiftKey.isPressed));
     Vector3 movedir;
     //declaring variables
     void Awake()
     {
         myRb = GetComponent<Rigidbody>();
+        xRotation = transform.localEulerAngles.y;
         Cursor.lockState = CursorLockMode.Locked;
         if (controls == null)
         {
@@ -73,8 +77,10 @@ public class mvmt : MonoBehaviour
         xRotation = Mathf.Repeat(xRotation + 180f, 360f) - 180f;
         yRotation = Mathf.Clamp(yRotation,-90f , 90f);
         //Debug.Log(HandsScript.wallcheck);
-        myRb.useGravity = !handsScript.wallcheck; 
-        switch (handsScript.wallcheck)
+        bool climbing = handsScript != null && handsScript.IsClimbing;
+        myRb.useGravity = !climbing;
+        if (climbing) myRb.linearVelocity = Vector3.zero; 
+        switch (climbing)
         {
         case true:
             Climbing();
@@ -108,8 +114,10 @@ public class mvmt : MonoBehaviour
         transform.localRotation = Quaternion.Euler(0f,xRotation ,0f);
         cam.transform.localRotation = Quaternion.Euler(yRotation,0f ,0f);
         movedir = new Vector3 (moveInput.x, 0f, moveInput.y);
-        transform.Translate(movedir*(speed * Time.deltaTime));
+        transform.Translate(movedir*(speed * (IsRunning ? sprintMultiplier : 1f) * Time.deltaTime));
     }
+
+    private void OnDestroy() { controls?.Dispose(); }
 
     void gravity()
     {
