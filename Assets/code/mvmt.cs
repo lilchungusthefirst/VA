@@ -110,4 +110,9 @@ public class mvmt : MonoBehaviour
         movedir = new Vector3 (moveInput.x, 0f, moveInput.y);
         transform.Translate(movedir*(speed * Time.deltaTime));
     }
+
+    void gravity()
+    {
+        // next up gravity script for more modulat falling 
+    }
 }
