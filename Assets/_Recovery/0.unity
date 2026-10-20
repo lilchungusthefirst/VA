@@ -1272,11 +1272,15 @@ MonoBehaviour:
   climbSpeed: 0
   maxwallLookAngle: 0
   stamina: 100
+<<<<<<< HEAD
   staminaRegen: 60
   maximumStamina: 100
   climbStaminaCost: 15
   restartStaminaFraction: 0.25
   Stamina_full: {fileID: 806218423}
+=======
+  staminaRegen: 1
+>>>>>>> parent of 96f5196 (Add stamina UI and climbing regen)
   wallcheck: 0
 --- !u!54 &1173046287
 Rigidbody:

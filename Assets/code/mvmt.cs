@@ -116,6 +116,7 @@ public class mvmt : MonoBehaviour
         movedir = new Vector3 (moveInput.x, 0f, moveInput.y);
         transform.Translate(movedir*(speed * (IsRunning ? sprintMultiplier : 1f) * Time.deltaTime));
     }
+<<<<<<< HEAD
 
     private void OnDestroy() { controls?.Dispose(); }
 
@@ -124,3 +125,6 @@ public class mvmt : MonoBehaviour
         // next up gravity script for more modulat falling 
     }
 }
+=======
+}
+>>>>>>> parent of 96f5196 (Add stamina UI and climbing regen)

@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+
+using Unity.VisualScripting;
+>>>>>>> parent of 96f5196 (Add stamina UI and climbing regen)
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -5,8 +10,15 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(-200)]
 public class Hands : MonoBehaviour
 {
+<<<<<<< HEAD
     [SerializeField] public Transform hands;
     [SerializeField] public Transform Player;
+=======
+    private InputSystem_Actions controls;
+    [SerializeField]public Transform obj;
+    [SerializeField]public Transform Player;
+    [Header("hand materials")]
+>>>>>>> parent of 96f5196 (Add stamina UI and climbing regen)
     public Material hand_active;
     public Material hand_inactive;
     [Header("Wall detection")]
@@ -15,6 +27,7 @@ public class Hands : MonoBehaviour
     public LayerMask wallmask;
     public float climbSpeed;
     public float maxwallLookAngle;
+<<<<<<< HEAD
     [Header("Stamina (units per second)")]
     public float stamina = 100f;
     public float staminaRegen = 60f;
@@ -31,6 +44,21 @@ public class Hands : MonoBehaviour
     private bool requireRelease;
 
     private void Awake()
+=======
+    public float stamina = 100.0f;
+    public float staminaRegen = 1;
+    private float max_stamina = 100.0f;
+    private float climbStaminaCost = 0.05f;
+    private float wallLookAngle;
+    
+    
+    public bool wallcheck ;
+    private RaycastHit wallHit;
+    
+    
+    
+    void Awake()
+>>>>>>> parent of 96f5196 (Add stamina UI and climbing regen)
     {
         if (Player == null) Player = transform;
         climbInput = new InputAction("Climb", InputActionType.Button, "<Mouse>/rightButton");
@@ -81,10 +109,51 @@ public class Hands : MonoBehaviour
         else stamina = Mathf.Min(maximumStamina, stamina + Mathf.Max(0f, staminaRegen) * Time.deltaTime);
         if (Stamina_full != null) Stamina_full.fillAmount = stamina / maximumStamina;
     }
+<<<<<<< HEAD
 
     // Retain the old public entry point without depending on a particular mesh hierarchy.
     public void ActivateHitbox(bool state)
     {
         if (hands != null && hands.childCount > 2) hands.GetChild(2).gameObject.SetActive(state);
     }
+=======
+    void Update()
+    {
+        climbcheck();
+        Debug.Log(stamina);
+        
+    }
+    public void ActivateHitbox(bool state)
+    {
+        obj.GetChild(2).gameObject.SetActive(state);
+    }
+
+   /*private void OnTriggerEnter(Collider other)
+    {
+        clmb = other.gameObject.layer == LayerMask.NameToLayer("cimable");
+        
+    }*/
+   private void climbcheck()
+   {
+       bool pressed = controls.Pbody.Left.IsPressed();
+       Material currentMat = pressed ? hand_active : hand_inactive ;
+       obj.GetChild(0).GetComponent<MeshRenderer>().material = currentMat;
+       obj.GetChild(1).GetComponent<MeshRenderer>().material = currentMat;
+       if (pressed)
+       {
+           wallcheck = Physics.SphereCast(transform.position, sphere_radius, Player.forward ,out wallHit, distance, wallmask) && stamina != 0;
+           wallLookAngle = Vector3.Angle(obj.forward, - wallHit.normal);
+       }
+       else wallcheck = false;
+
+       if (!wallcheck)
+       {
+           if (stamina <= max_stamina - 0.01)
+           {
+               stamina += staminaRegen;
+           }
+       }
+       else stamina -= climbStaminaCost;
+   }
+>>>>>>> parent of 96f5196 (Add stamina UI and climbing regen)
 }
