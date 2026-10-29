@@ -6,11 +6,7 @@ using UnityEngine.UI;
 public class Hands : MonoBehaviour
 {
     private InputSystem_Actions controls;
-    [SerializeField]public Transform obj;
     [SerializeField]public Transform Player;
-    [Header("hand materials")]
-    public Material hand_active;
-    public Material hand_inactive;
     [Header("check for wall")]
     public float distance = 20f;
     public float sphere_radius;
@@ -23,6 +19,7 @@ public class Hands : MonoBehaviour
     private float max_stamina = 100.0f;
     private float climbStaminaCost = 0.05f;
     private float wallLookAngle;
+    public Image Stamina_full;
     
     
     public bool wallcheck ;
@@ -49,26 +46,15 @@ public class Hands : MonoBehaviour
         Debug.Log(stamina);
         
     }
-    public void ActivateHitbox(bool state)
-    {
-        obj.GetChild(2).gameObject.SetActive(state);
-    }
-
-   /*private void OnTriggerEnter(Collider other)
-    {
-        clmb = other.gameObject.layer == LayerMask.NameToLayer("cimable");
-        
-    }*/
+    
+    
    private void climbcheck()
    {
        bool pressed = controls.Pbody.Left.IsPressed();
-       Material currentMat = pressed ? hand_active : hand_inactive ;
-       obj.GetChild(0).GetComponent<MeshRenderer>().material = currentMat;
-       obj.GetChild(1).GetComponent<MeshRenderer>().material = currentMat;
        if (pressed)
        {
            wallcheck = Physics.SphereCast(transform.position, sphere_radius, Player.forward ,out wallHit, distance, wallmask) && stamina != 0;
-           wallLookAngle = Vector3.Angle(obj.forward, - wallHit.normal);
+           wallLookAngle = Vector3.Angle(Player.forward, - wallHit.normal);
        }
        else wallcheck = false;
 
@@ -80,5 +66,6 @@ public class Hands : MonoBehaviour
            }
        }
        else stamina -= climbStaminaCost;
+       Stamina_full.fillAmount = stamina / 100;
    }
 }
