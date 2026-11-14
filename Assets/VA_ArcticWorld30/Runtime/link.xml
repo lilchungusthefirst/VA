@@ -1,0 +1,10 @@
+<linker>
+  <assembly fullname="Assembly-CSharp" ignoreIfMissing="1">
+    <type fullname="Hands" preserve="nothing">
+      <field name="wallHit" />
+    </type>
+    <type fullname="mvmt" preserve="nothing">
+      <method name="get_IsClimbing" />
+    </type>
+  </assembly>
+</linker>
