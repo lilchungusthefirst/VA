@@ -41,6 +41,13 @@ public class mvmt : MonoBehaviour
     private float groundIgnoreTime;
     private RaycastHit[] groundHits = new RaycastHit[32];
 
+    [Header("slopes")]
+    public float groundStickSpeed = 2f;
+    public float groundSnapDistance = 0.3f;
+    private Vector3 groundNormal = Vector3.up;
+    private PhysicsMaterial walkingMaterial;
+    private PhysicsMaterial originalMaterial;
+
     [Header("stamina settings - amounts per second")]
     public float maxStamina = 100f;
     public float stamina = 100f;
@@ -73,6 +80,15 @@ public class mvmt : MonoBehaviour
         myRb.interpolation = RigidbodyInterpolation.Interpolate;
         myRb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         myRb.linearDamping = 0f;
+        // The controller handles traction; collider friction must not fight it.
+        originalMaterial = myCollider.sharedMaterial;
+        walkingMaterial = new PhysicsMaterial("Player walking material");
+        walkingMaterial.staticFriction = 0f;
+        walkingMaterial.dynamicFriction = 0f;
+        walkingMaterial.frictionCombine = PhysicsMaterialCombine.Minimum;
+        walkingMaterial.bounciness = 0f;
+        walkingMaterial.bounceCombine = PhysicsMaterialCombine.Minimum;
+        myCollider.sharedMaterial = walkingMaterial;
         xRotation = transform.eulerAngles.y;
         if (cam == null)
         {
@@ -106,6 +122,7 @@ public class mvmt : MonoBehaviour
             RegisterEvents();
         }
         controls.Enable();
+        if (myCollider != null && walkingMaterial != null) myCollider.sharedMaterial = walkingMaterial;
     }
 
     void OnDisable()
@@ -118,11 +135,13 @@ public class mvmt : MonoBehaviour
         restTime = 0f;
         if (handsScript != null) handsScript.ReleaseWall();
         if (myRb != null) myRb.useGravity = true;
+        if (myCollider != null && myCollider.sharedMaterial == walkingMaterial) myCollider.sharedMaterial = originalMaterial;
     }
 
     void OnDestroy()
     {
         if (controls != null) controls.Dispose();
+        if (walkingMaterial != null) Destroy(walkingMaterial);
     }
 
     void Update()
@@ -184,7 +203,7 @@ public class mvmt : MonoBehaviour
             Walking();
             if (jumpRequested && isGrounded && !exhausted)
             {
-                Vector3 velocity = myRb.linearVelocity;
+                Vector3 velocity = myRb.linearVelocity + groundNormal * Mathf.Max(0f, groundStickSpeed);
                 velocity.y = Mathf.Sqrt(2f * Mathf.Max(0.1f, gravity) * Mathf.Max(0f, jumpHeight));
                 myRb.linearVelocity = velocity;
                 isGrounded = false;
@@ -215,19 +234,37 @@ public class mvmt : MonoBehaviour
     {
         Quaternion facing = Quaternion.Euler(0f, xRotation, 0f);
         myRb.MoveRotation(facing);
-        Vector2 input = exhausted ? Vector2.zero : Vector2.ClampMagnitude(moveInput, 1f);
+        Vector2 input = Vector2.ClampMagnitude(moveInput, 1f);
         movedir = facing * new Vector3(input.x, 0f, input.y);
         float currentSpeed = Mathf.Max(0f, speed) * (isSprinting ? Mathf.Max(1f, sprintMultiplier) : 1f);
         Vector3 velocity = myRb.linearVelocity;
+        if (isGrounded)
+        {
+            myRb.linearVelocity = GroundVelocity(velocity, movedir, groundNormal, currentSpeed,
+                Mathf.Max(0f, acceleration) * Time.fixedDeltaTime, groundStickSpeed);
+            return;
+        }
         Vector3 horizontal = new Vector3(velocity.x, 0f, velocity.z);
-        float currentAcceleration = isGrounded ? acceleration : airAcceleration;
-        horizontal = Vector3.MoveTowards(horizontal, movedir * currentSpeed, Mathf.Max(0f, currentAcceleration) * Time.fixedDeltaTime);
-        if (exhausted && isGrounded) horizontal = Vector3.zero;
+        horizontal = Vector3.MoveTowards(horizontal, movedir * currentSpeed, Mathf.Max(0f, airAcceleration) * Time.fixedDeltaTime);
         myRb.linearVelocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
+    }
+
+    private static Vector3 GroundVelocity(Vector3 velocity, Vector3 direction, Vector3 normal,
+        float currentSpeed, float accelerationStep, float stickSpeed)
+    {
+        // Normalize after projection so a hill does not reduce walking speed.
+        Vector3 slopeDirection = Vector3.ProjectOnPlane(direction, normal).normalized;
+        Vector3 target = slopeDirection * (currentSpeed * Mathf.Clamp01(direction.magnitude));
+        Vector3 alongGround = Vector3.ProjectOnPlane(velocity, normal);
+        alongGround = Vector3.MoveTowards(alongGround, target, accelerationStep);
+        return alongGround - normal * Mathf.Max(0f, stickSpeed);
     }
 
     void Gravity()
     {
+        // Ground movement already presses into the surface without pulling downhill.
+        // Jumping clears isGrounded first, so gravity still applies to every jump/fall.
+        if (isGrounded) return;
         Vector3 velocity = myRb.linearVelocity;
         velocity.y = Mathf.Max(velocity.y - Mathf.Max(0.1f, gravity) * Time.fixedDeltaTime, -Mathf.Max(1f, maxFallSpeed));
         myRb.linearVelocity = velocity;
@@ -235,20 +272,33 @@ public class mvmt : MonoBehaviour
 
     void GroundCheck()
     {
+        bool wasGrounded = isGrounded;
         isGrounded = false;
-        if (groundIgnoreTime > 0f || myRb.linearVelocity.y > 0.2f || !myCollider.enabled) return;
+        groundNormal = Vector3.up;
+        if (groundIgnoreTime > 0f || !myCollider.enabled) return;
         Bounds bounds = myCollider.bounds;
         float radius = Mathf.Max(0.02f, Mathf.Min(bounds.extents.x, bounds.extents.z) * 0.9f);
         Vector3 origin = new Vector3(bounds.center.x, bounds.min.y + radius + 0.05f, bounds.center.z);
+        float checkDistance = Mathf.Max(0.01f, groundCheckDistance);
+        if (wasGrounded && !isClimbing) checkDistance = Mathf.Max(checkDistance, Mathf.Clamp(groundSnapDistance, 0f, 0.5f));
         int hits = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, groundHits,
-            Mathf.Max(0.01f, groundCheckDistance) + 0.05f, groundMask, QueryTriggerInteraction.Ignore);
+            checkDistance + 0.05f, groundMask, QueryTriggerInteraction.Ignore);
+        float closest = float.PositiveInfinity;
         for (int i = 0; i < hits; i++)
         {
             Collider hit = groundHits[i].collider;
             if (hit.attachedRigidbody == myRb || hit.transform.IsChildOf(transform)) continue;
-            if (Vector3.Angle(groundHits[i].normal, Vector3.up) > maxGroundAngle) continue;
+            if (groundHits[i].distance >= closest) continue;
+            Vector3 normal = groundHits[i].normal;
+            // A sphere hit at an edge can have a rounded normal; use the surface face.
+            Ray surfaceRay = new Ray(groundHits[i].point + normal * 0.05f, -normal);
+            if (hit.Raycast(surfaceRay, out RaycastHit surfaceHit, 0.1f)) normal = surfaceHit.normal;
+            if (Vector3.Angle(normal, Vector3.up) > Mathf.Clamp(maxGroundAngle, 0f, 85f)) continue;
+            // Rising along a ramp is grounded. Rising away from it after a jump is not.
+            if (!wasGrounded && Vector3.Dot(myRb.linearVelocity, normal) > 0.5f) continue;
             isGrounded = true;
-            break;
+            groundNormal = normal;
+            closest = groundHits[i].distance;
         }
     }
 
@@ -256,10 +306,9 @@ public class mvmt : MonoBehaviour
     {
         maxStamina = Mathf.Max(1f, maxStamina);
         float cost = isClimbing ? climbingStaminaCost : isSprinting ? sprintStaminaCost : 0f;
-        Vector3 velocity = myRb.linearVelocity;
-        bool standingStill = isGrounded && !isClimbing && moveInput.sqrMagnitude <= 0.01f &&
-            new Vector2(velocity.x, velocity.z).sqrMagnitude < 0.01f && Mathf.Abs(velocity.y) < 0.5f;
+        // Walking can refill stamina, including after complete exhaustion.
+        bool canRecover = isGrounded && !isClimbing && !isSprinting;
         VAStamina.StaminaRules.Step(ref stamina, ref exhausted, ref restTime, delta,
-            maxStamina, cost, standingStill, staminaRegen, recoveryDelay, exhaustionCooldown);
+            maxStamina, cost, canRecover, staminaRegen, recoveryDelay, exhaustionCooldown);
     }
 }

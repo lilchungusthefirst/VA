@@ -1,3 +1,76 @@
+FOREST UPDATE - FULL 30 x 30 KM MAP
+
+1. Extract the ZIP outside Unity Assets.
+2. Copy VA_ArcticWorld30 into Assets, replacing matching files. Keep the current
+   hills map and soil paths enabled. Wait for scripts and shaders to import.
+3. If your map already has a child named Forest, delete ONLY that Forest child
+   in the Hierarchy. Keep the map, hills, water and soil paths. Skip this step
+   when no Forest child exists. This replaces the older forest distribution.
+4. Choose VA Game > Arctic World 30 km > Add Forest To Current World.
+5. The Scene view moves to a nearby grove. Save your scene.
+   You can return with VA Game > Arctic World 30 km > View Forest Sample.
+
+The forest is a separate child named Forest beneath your existing map.
+Disable that child to hide it, or remove it to remove the forest. The command
+selects an existing forest instead of rebuilding it, so remove that child
+before adding this update. No terrain, paths,
+player movement, or existing placed objects are modified.
+
+YOUR ASSETS
+Uses your original snow-covered pine, bare winter tree, snowy bush and snowy
+rock models, with their supplied pixel textures. Sizes and rotations vary.
+No grass or fallen-log model was present in the folder, so neither was added.
+Source GLBs are included as reference copies. The forest importer creates
+native Unity meshes/materials/textures from validated data; no GLB plugin is
+required, and your original asset folder is not changed.
+
+PLACEMENT
+Forest covers suitable land throughout the entire 30 x 30 km map.
+There are 433,886 pines, 136,055 bare trees, 145,273 bushes and
+41,189 rocks across the 30 x 30 km map, with clustered density and gaps.
+The total is 756,403 placed trees, bushes and rocks.
+Soil paths and lakes remain clear. A 130m clearing is kept around the start.
+The former green-marked boundaries no longer limit the forest distribution.
+The top preview is a schematic density map so forest distribution is visible
+at 30km scale; ground previews render actual models and saved placements.
+
+VISIBILITY AND PERFORMANCE
+Select Forest to change Tree Distance, Bush Distance and Rock Distance.
+Defaults are 1200m, 180m and 250m. Pixel dithering softens distance changes.
+The forest renders nearby chunks with GPU instancing. Individual trees do not
+appear as hundreds of thousands of GameObjects in the Hierarchy.
+From a high whole-map Scene view, trees can be outside the draw distance.
+Use View Forest Sample to see the actual forest close up.
+Native Unity frame rate and standalone build rendering have not been tested.
+
+BEFORE BUILDING THE GAME
+Set Edit > Project Settings > Graphics > Shader Stripping > Instancing Variants
+to Keep All. This forest draws instances through code, so automatic stripping
+can remove the shader variant it needs. The installer also creates and references
+a shader variant collection. Your project settings are not changed automatically.
+Save the scene with Forest before building, and test the exported game.
+
+COLLISION / CO-OP
+Trunks and rocks have simplified colliders near players in Play mode; bushes
+are decorative. The nearby collider pool is disabled outside Play mode.
+On Forest, set Collision Targets to BOTH co-op player roots, especially if a
+server has no camera. When empty, active game cameras are used as a fallback.
+For dynamically spawned players, assign their transforms to collisionTargets
+when they spawn. Default pool maximum is 512 and the radius is 65m.
+
+VALIDATION AND SOURCE
+All placements were checked against the full-map land area, lake boundaries,
+path clearances, ground height and the starting clearing. Tree spacing and
+source model normals/UVs/triangles were checked. C# compilation passed against
+Unity 6000.5.10f1. Ground/path data hashes match the previous version exactly.
+These are offline checks; Unity rendering, physics and performance still need
+a playtest. See Validation_Forest_*.json and Validation_Compile.txt.
+Source/generate_forest.py recreates the deterministic forest placement data.
+Source/prepare_forest_assets.py converts your original supplied GLB assets.
+Regenerating data is a source workflow; it does not automatically rebuild an
+already-added forest. Remove only the Forest child before adding it again.
+
+PREVIOUS TERRAIN AND PATH INSTRUCTIONS
 ARCTIC HILLS - 30 KM x 30 KM
 Rolling-hills revision: noticeable rounded hills with gentle walking slopes.
 

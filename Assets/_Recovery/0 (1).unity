@@ -457,38 +457,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
---- !u!1 &164571893
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_PrefabInstance: {fileID: 2045861914}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 164571894}
-  m_Layer: 0
-  m_Name: PSX_Snow_Nature_AssetsCollection
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &164571894
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_PrefabInstance: {fileID: 2045861914}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 164571893}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.098949134, y: -0, z: -0, w: -0.9950925}
-  m_LocalPosition: {x: 3815.554, y: 172.50925, z: -24383.508}
-  m_LocalScale: {x: 54.385197, y: 54.385197, z: 54.385197}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 341415595}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 371.357, y: 0, z: 0}
 --- !u!23 &169938193 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 5739351463579323386, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
@@ -744,6 +712,100 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1122466228935746130, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
   m_PrefabInstance: {fileID: 7594596835713688717}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &319414894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 319414895}
+  - component: {fileID: 319414896}
+  m_Layer: 0
+  m_Name: Forest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &319414895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319414894}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1032300481}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &319414896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319414894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9338df4c6c8ffdd7dab955a601ad8190, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAArcticWorld30.ArcticForest
+  placements: {fileID: 4900000, guid: 29e0302eee00d5d4f6885596bf2969b8, type: 3}
+  models:
+  - name: Pine
+    height: 5.8
+    radius: 1.5407313
+    colliderRadius: 0.28438205
+    colliderHeight: 2.8
+    colliderCenterX: -0.005825364
+    colliderCenterZ: 0.020271236
+    parts:
+    - mesh: {fileID: 4300000, guid: 385654de235a3964696b446f3e16be11, type: 2}
+      material: {fileID: 2100000, guid: 9efe6b70c84be3c46959737158650257, type: 2}
+  - name: BareTree
+    height: 7.761616
+    radius: 3.6522436
+    colliderRadius: 0.37647602
+    colliderHeight: 2.8
+    colliderCenterX: -0.012860294
+    colliderCenterZ: -0.10478465
+    parts:
+    - mesh: {fileID: 4300000, guid: ff0013334acb4fe47a17d33afcb71026, type: 2}
+      material: {fileID: 2100000, guid: 0c2cad07a61a0a84b9ef459ffee6992b, type: 2}
+  - name: Bush
+    height: 1.0659295
+    radius: 0.8948698
+    colliderRadius: 0.25
+    colliderHeight: 0.5862613
+    colliderCenterX: 0
+    colliderCenterZ: 0
+    parts:
+    - mesh: {fileID: 4300000, guid: e97efddfb78dcaa459680a46be2f1c13, type: 2}
+      material: {fileID: 2100000, guid: e1585a812f02bd54f98cb487918d8402, type: 2}
+  - name: Rock
+    height: 1.8275301
+    radius: 1.8801903
+    colliderRadius: 1.4101427
+    colliderHeight: 1.8275301
+    colliderCenterX: 0
+    colliderCenterZ: 0
+    parts:
+    - mesh: {fileID: 4300000, guid: d4f448334f0bbbd49a0161726f3f8872, type: 2}
+      material: {fileID: 2100000, guid: 0b464234ffe51e64da816d6c56642a9a, type: 2}
+  shaderVariants: {fileID: 20000000, guid: 17d7f38d083211f42af9765deebb7df6, type: 2}
+  treeDistance: 1200
+  bushDistance: 180
+  rockDistance: 250
+  collisionTargets: []
+  collisionDistance: 65
+  maximumActiveColliders: 512
+  instanceCount: 756403
 --- !u!1 &320400213
 GameObject:
   m_ObjectHideFlags: 0
@@ -1151,97 +1213,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &341415594
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 3943695244205256692, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_PrefabInstance: {fileID: 2045861914}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 341415595}
-  - component: {fileID: 341415597}
-  - component: {fileID: 341415596}
-  m_Layer: 0
-  m_Name: Snowy_Tree
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &341415595
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 9115648589195414289, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_PrefabInstance: {fileID: 2045861914}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 341415594}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 164571894}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &341415596
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: -8556510100393971722, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_PrefabInstance: {fileID: 2045861914}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 341415594}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: -660042501297680937, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  - {fileID: 2166202878084459447, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &341415597
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 4070760573421742086, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-  m_PrefabInstance: {fileID: 2045861914}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 341415594}
-  m_Mesh: {fileID: 4435581781681139415, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
 --- !u!23 &341453649 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 5031016639531152309, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
@@ -3892,7 +3863,7 @@ Transform:
   m_GameObject: {fileID: 1173046279}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0017071619, y: -0.9972931, z: 0.030130267, w: -0.06704974}
-  m_LocalPosition: {x: 4641.2783, y: 82.3768, z: -30167.994}
+  m_LocalPosition: {x: 4724.4893, y: 97.8341, z: -30209.73}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3927,6 +3898,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   groundCheckDistance: 0.12
   maxGroundAngle: 55
+  groundStickSpeed: 2
+  groundSnapDistance: 0.3
   maxStamina: 100
   stamina: 100
   climbingStaminaCost: 12
@@ -5594,82 +5567,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2070397393445498960, guid: 2fbb19f3ba417c14e9fd36372f50ebbe, type: 3}
   m_PrefabInstance: {fileID: 1027813406}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &2045861914
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 54.385197
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 54.385197
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 54.385197
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3815.554
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 172.50925
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -24383.508
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.9950925
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.098949134
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 371.357
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-      propertyPath: m_Name
-      value: PSX_Snow_Nature_AssetsCollection
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 7770278135538174330, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    - {fileID: 5767045005783200994, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    - {fileID: 3692254488790982148, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    - {fileID: -3933301380128901017, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    - {fileID: 3670926156002743109, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    - {fileID: 7409228528235934493, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    - {fileID: 5562362663910780389, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 596f59c1d1c535345b572a3255eccfa1, type: 3}
 --- !u!23 &2050912414 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7488488841070043908, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
@@ -6720,6 +6617,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3657826816615665029, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 784770442}
+    - targetCorrespondingSourceObject: {fileID: 3657826816615665029, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 319414895}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 641f16464fa5b514fad24eb313fc7e0c, type: 3}
 --- !u!1660057539 &9223372036854775807
@@ -6741,5 +6641,4 @@ SceneRoots:
   - {fileID: 684910133}
   - {fileID: 1259777456}
   - {fileID: 7594596835713688717}
-  - {fileID: 2045861914}
   - {fileID: 1883088576}
