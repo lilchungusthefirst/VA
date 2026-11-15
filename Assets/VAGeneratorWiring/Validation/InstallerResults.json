@@ -1,0 +1,7 @@
+{
+  "copyVerification": "PASS",
+  "existingSourcesUnchanged": "PASS",
+  "existingSceneUnchanged": "PASS",
+  "duplicateInstallRejected": "PASS",
+  "changedApiRejectedBeforeCopy": "PASS"
+}

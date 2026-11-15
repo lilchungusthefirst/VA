@@ -8,6 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
+using VAHotbar;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem.UI;
 #endif
@@ -63,6 +64,8 @@ namespace VAHealth.Editor
             if (movement.handsScript != null) controls.Add(movement.handsScript);
             controls.AddRange(scripts.Where(x => x.GetType().FullName == "VAHotbar.HotbarController" &&
                 (ReferenceEquals(Field(x, "gameplayController"), movement) || ReferenceEquals(Field(x, "playerRoot"), movement.transform))));
+            var consumables = ConnectConsumables(health, controls.OfType<HotbarController>().ToArray());
+            controls.Add(consumables);
             health.inventoryControls = inventory.Concat(health.inventoryControls ?? new Behaviour[0]).Where(x => x != null).Distinct().ToArray();
             health.gameplayControls = controls.Concat(health.gameplayControls ?? new Behaviour[0]).Where(x => x != null && x != health).Distinct().ToArray();
             var hud = UnityEngine.Object.FindObjectsByType<HealthHUD>(FindObjectsInactive.Include).FirstOrDefault(x => x.player == health);
@@ -84,8 +87,33 @@ namespace VAHealth.Editor
             EditorSceneManager.MarkSceneDirty(movement.gameObject.scene);
             Undo.CollapseUndoOperations(group);
             Selection.activeGameObject = movement.gameObject;
-            Debug.Log("Health installed. Save the scene and press Play. Select Player > Player Health for damage settings and test buttons. Select VA Health UI to change bar size, position and audio volume.", health);
+            Debug.Log("Health installed. Save the scene and press Play. Pick up with F, select a hotbar slot with 1-4, then press E to heal. Select Player > Health Consumables to change the two Item assets or healing amounts. Player Health has damage test buttons.", health);
             return hud;
+        }
+        private static HealthConsumables ConnectConsumables(PlayerHealth health, HotbarController[] hotbars)
+        {
+            var use = health.GetComponent<HealthConsumables>();
+            if (use == null) use = Undo.AddComponent<HealthConsumables>(health.gameObject);
+            Undo.RecordObject(use, "Connect healing items");
+            use.player = health;
+            if (use.hotbar == null && hotbars.Length == 1) use.hotbar = hotbars[0];
+            var items = AssetDatabase.FindAssets("t:item_behaviour").Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<item_behaviour>).Where(x => x != null).ToArray();
+            if (use.proteinBarItem == null) use.proteinBarItem = FindItem(items, "proteinbar");
+            if (use.waterBottleItem == null) use.waterBottleItem = FindItem(items, "waterbottle");
+            EditorUtility.SetDirty(use);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(use);
+            if (use.hotbar == null || use.proteinBarItem == null || use.waterBottleItem == null)
+                Debug.LogWarning("Check Player > Health Consumables: assign Hotbar and both Item assets. Use the same Item assets as the pickups, not their 3D models. Existing assignments and healing amounts are preserved.", use);
+            return use;
+        }
+        private static item_behaviour FindItem(item_behaviour[] items, string key)
+        {
+            var matches = items.Where(item =>
+                new string((item.name + " " + item.itemName).Where(char.IsLetterOrDigit).ToArray())
+                    .IndexOf(key, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+            // Do not guess between different assets with the same display name.
+            return matches.Length == 1 ? matches[0] : null;
         }
         private static object Field(MonoBehaviour component, string name)
         { return component.GetType().GetField(name)?.GetValue(component); }
@@ -136,7 +164,7 @@ namespace VAHealth.Editor
             var health = (PlayerHealth)target;
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Last fall", health.LastFallHeight.ToString("0.00") + " m / " + health.LastFallDamage.ToString("0.0") + " damage");
-            EditorGUILayout.HelpBox("Damage plays your hurt sound. Below 15%: red edges + breathing. At 0: faint to black, fade in the unconscious screen and loop its ambience. Give Up has visual press feedback only. No regeneration, protein bars or revival yet.", MessageType.Info);
+            EditorGUILayout.HelpBox("Damage plays your hurt sound. Below 15%: red edges + breathing. Select a protein bar or water bottle with 1-4 and press E to heal. At 0: faint to the unconscious screen. Give Up has visual feedback only; items cannot revive you.", MessageType.Info);
             using (new EditorGUI.DisabledScope(!Application.isPlaying || health.IsUnconscious))
             {
                 if (GUILayout.Button("Test: take 25 damage")) health.TestDamage();
@@ -144,6 +172,20 @@ namespace VAHealth.Editor
                 if (GUILayout.Button("Test: become unconscious")) health.TestUnconscious();
             }
             if (Application.isPlaying) Repaint();
+        }
+    }
+    [CustomEditor(typeof(HealthConsumables))]
+    public sealed class HealthConsumablesInspector : UnityEditor.Editor
+    {
+        public override void OnInspectorGUI()
+        {
+            DrawDefaultInspector();
+            var use = (HealthConsumables)target;
+            EditorGUILayout.HelpBox("F picks up an item. Keys 1-4 select a hotbar slot. E uses one selected item. Health stops at Max Health. At full health, with the backpack open or while unconscious, nothing is consumed. Move backpack items into the hotbar before using them.", MessageType.Info);
+            if (use.player == null || use.hotbar == null || use.proteinBarItem == null || use.waterBottleItem == null)
+                EditorGUILayout.HelpBox("Run Tools > VA > Health > Add Health System with your Player selected. If an Item field remains empty, drag in the same .asset used in that object's Hotbar Pickup > Item field.", MessageType.Warning);
+            if (use.proteinBarItem != null && use.proteinBarItem == use.waterBottleItem)
+                EditorGUILayout.HelpBox("Assign different Item assets to the protein bar and water bottle. A shared asset is treated as a protein bar.", MessageType.Warning);
         }
     }
 }

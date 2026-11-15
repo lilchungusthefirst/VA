@@ -1,0 +1,9 @@
+{
+  "FBX_reimport": "PASS",
+  "meshes": 3,
+  "triangles": 1228,
+  "UVs": "PASS",
+  "main_and_tail_pivots": "PASS",
+  "mesh_validation": "PASS",
+  "Unity_editor_test": "NOT RUN: licensing service could not initialize in execution environment"
+}

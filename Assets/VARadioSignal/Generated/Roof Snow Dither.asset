@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Roof Snow Dither
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 16
+  m_Height: 16
+  m_CompleteImageSize: 1024
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 1024
+  _typelessdata: e6e6e6ffe3e3e3ffc0c0c0ffcacacaffddddddffedededffdadadaffc4c4c4fff3f3f3fff3f3f3fff6f6f6fffbfbfbffbababaffd7d7d7fff4f4f4ffe1e1e1ffcececefff0f0f0fffafafaffe1e1e1ffe9e9e9fffafafaffebebebffddddddffdededeffecececffcacacaffe8e8e8ffd1d1d1ffe8e8e8ffeaeaeaffdadadaffbbbbbbffbcbcbcffd2d2d2ffe8e8e8ffc2c2c2ffd8d8d8ffd3d3d3ffc4c4c4ffc8c8c8fff9f9f9ffcbcbcbffe9e9e9fff9f9f9fffafafafffbfbfbffd1d1d1ffdfdfdffff6f6f6ffe7e7e7ffd6d6d6ffd7d7d7ffe2e2e2ffc9c9c9ffeaeaeafff6f6f6ffe2e2e2ffeaeaeafff0f0f0ffdbdbdbfff0f0f0fff1f1f1ffc3c3c3ffc1c1c1ffd4d4d4fff7f7f7fffcfcfcffbcbcbcffc3c3c3ffd6d6d6fff4f4f4ffd4d4d4ffedededffd1d1d1ffeeeeeeffe7e7e7ffbababaffe3e3e3ffe3e3e3ffefefeffff7f7f7ffc1c1c1ffdadadaffb8b8b8ffcbcbcbffbbbbbbffd8d8d8fff1f1f1ffe6e6e6fff0f0f0ffdfdfdfffecececffe2e2e2ffe8e8e8ffd6d6d6ffc0c0c0ffc0c0c0ffe0e0e0ffddddddffbababafffdfdfdffccccccffd3d3d3ffd8d8d8fff2f2f2ffbababaffe8e8e8ffc8c8c8ffdadadaffbbbbbbfff4f4f4fffdfdfdffbfbfbfffb8b8b8ffe2e2e2ffe7e7e7ffcececeffc2c2c2fff4f4f4ffd0d0d0ffd7d7d7ffc3c3c3ffd5d5d5ffd2d2d2fff5f5f5ffbfbfbffff0f0f0ffbdbdbdfff9f9f9ffe5e5e5ffdfdfdfffd8d8d8ffbdbdbdffe1e1e1fff0f0f0ffe2e2e2ffecececffbababaffc5c5c5ffc9c9c9ffd2d2d2ffc7c7c7ffcfcfcfffe3e3e3fffbfbfbffe1e1e1ffe5e5e5ffe2e2e2ffbdbdbdffedededfff0f0f0fffcfcfcffebebebffc5c5c5ffe1e1e1fff2f2f2fff6f6f6ffb9b9b9ffe1e1e1ffebebebffc8c8c8ffe2e2e2ffcececefff3f3f3ffdadadaffd4d4d4fff7f7f7ffdcdcdcffc6c6c6ffb8b8b8fffafafaffccccccfffcfcfcffe2e2e2fffcfcfcffc8c8c8fff2f2f2fff0f0f0ffd6d6d6ffccccccffd8d8d8ffc6c6c6ffb8b8b8ffc3c3c3fff4f4f4ffe1e1e1ffecececfff7f7f7fffefefefffdfdfdffeaeaeaffeaeaeaffd7d7d7ffd9d9d9ffb9b9b9ffeeeeeefff7f7f7ffdbdbdbffc0c0c0ffdfdfdfffe8e8e8ffc0c0c0ffd3d3d3ffbcbcbcfff2f2f2ffdbdbdbffb8b8b8ffc0c0c0ffc7c7c7ffd0d0d0fffefefeffbebebeffe2e2e2ffcdcdcdffcacacaffb9b9b9ffe2e2e2ffc2c2c2fffdfdfdfff8f8f8ffe6e6e6fffefefeffdcdcdcffc8c8c8ffccccccffc8c8c8fff3f3f3ffdbdbdbffe1e1e1ffc5c5c5ffd0d0d0ffcfcfcfffe7e7e7fff5f5f5ffe3e3e3ffcfcfcffff2f2f2fffafafaffd0d0d0ffd0d0d0ffe1e1e1ffe4e4e4ffe8e8e8ffe6e6e6fffdfdfdffe4e4e4ffbfbfbfffc2c2c2ffc6c6c6ffb8b8b8ffc4c4c4ffecececffdcdcdcffc7c7c7fff7f7f7ff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

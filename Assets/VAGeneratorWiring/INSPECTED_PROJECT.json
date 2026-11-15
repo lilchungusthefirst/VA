@@ -1,0 +1,47 @@
+{
+  "inspectedProject": "C:\\Users\\Efeak\\Documents\\VA_GIt\\VA",
+  "unityVersion": "6000.5.10f1",
+  "inspectedDate": "2026-11-15",
+  "files": [
+    {
+      "path": "Assets/VALockedCabin/Integration/CabinInteractor.cs",
+      "sha256": "EBAF98CCBE53DD919A64DFA262E9C58ACBAF678D0943CBA44C31EFBAA3349D14"
+    },
+    {
+      "path": "Assets/VALockedCabin/Integration/VAGameplayBridge.cs",
+      "sha256": "1906D68B00A5ED6A00E8BF9AE3FC549AA1A12E5501DD5C1C06FDC68F54616AD1"
+    },
+    {
+      "path": "Assets/VALockedCabin/Runtime/CabinActionBehaviour.cs",
+      "sha256": "FD22344E9E2A3C5D0367BFC07AE7F122065CB8DA4821BA5AD0B80E21515A1EE7"
+    },
+    {
+      "path": "Assets/VALockedCabin/Runtime/CabinInteractable.cs",
+      "sha256": "9298A5243CBBDED5FA922F0325BF636B6A2FB8DF17B6DD6E7EEFA92482C63EA6"
+    },
+    {
+      "path": "Assets/VALockedCabin/Runtime/CabinPixelText.cs",
+      "sha256": "0B0EB29317C533A08253836ED62630FCA47E707F95C8F8DEC4DD001996DE8D31"
+    },
+    {
+      "path": "Assets/VALanternSymbols/Runtime/LanternPuzzleState.cs",
+      "sha256": "1D48DE39DC631CF33B792FB8D1D1816E20985098AFC165E8670E201A5CBC7C03"
+    },
+    {
+      "path": "Assets/VALanternSymbols/Runtime/LanternPuzzleModel.cs",
+      "sha256": "AE93B35FAF4722528778A8CAEDEBC33F8C750AF234E0FFD6B102748808A5C0AD"
+    },
+    {
+      "path": "Assets/VAHealth/Runtime/HealthConsumables.cs",
+      "sha256": "5199A7ABBE491A9904A25402BC71598CD0497D1888B2C8EC199ABE1A17ABBA0B"
+    },
+    {
+      "path": "Assets/E_Assets/VAHotbar/Runtime/HotbarController.cs",
+      "sha256": "950D3180387A867BF7D4B7A91AAF91A47DB6FCC427E54DCBEFF0C9FD54E9794F"
+    },
+    {
+      "path": "Assets/VA_ArcticWorld30/Runtime/ArcticForest.cs",
+      "sha256": "47047A6A0F8387F6F961156827A92D06E2C9EF0DA00800999F9C7BD623B21046"
+    }
+  ]
+}

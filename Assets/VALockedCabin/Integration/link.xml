@@ -1,0 +1,10 @@
+<linker>
+  <!-- The VA bridge reads only these existing private fields. No game scripts are replaced. -->
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="mvmt" preserve="nothing">
+      <field name="controls" />
+      <field name="moveInput" />
+      <field name="jumpRequested" />
+    </type>
+  </assembly>
+</linker>

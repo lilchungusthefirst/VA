@@ -1,0 +1,353 @@
+{
+  "source": "C:\\Users\\Efeak\\Documents\\VA_GIt\\VA\\Assets\\VA_ArcticWorld30\\Data\\world.bytes",
+  "source_sha256": "3c78e3223848dd8472e27e5c4fd72f078c72d780a9da63ba5b4c11974547f9ae",
+  "scene": "C:\\Users\\Efeak\\Documents\\VA_GIt\\VA\\Assets\\_Recovery\\0 (1).unity",
+  "root_position": [
+    0.0,
+    60.999996,
+    -16508.5
+  ],
+  "root_scale": [
+    0.099999994,
+    0.099999994,
+    0.099999994
+  ],
+  "tower_position": [
+    342.0948,
+    67.52,
+    -17173.814
+  ],
+  "old_candidates": [
+    {
+      "offset": [
+        0,
+        -7
+      ],
+      "valid_ground": true,
+      "minimum_y": 65.97732969624737,
+      "maximum_y": 66.5808453474236,
+      "spread": 0.6035156511762381,
+      "minimum_normal_y": 0.9905779488847564
+    },
+    {
+      "offset": [
+        7,
+        0
+      ],
+      "valid_ground": true,
+      "minimum_y": 66.1085721908902,
+      "maximum_y": 66.70734250791196,
+      "spread": 0.59877031702176,
+      "minimum_normal_y": 0.9916401449415946
+    },
+    {
+      "offset": [
+        -7,
+        0
+      ],
+      "valid_ground": true,
+      "minimum_y": 67.30016350178123,
+      "maximum_y": 67.90255583607379,
+      "spread": 0.6023923342925599,
+      "minimum_normal_y": 0.9902717112129474
+    },
+    {
+      "offset": [
+        0,
+        7
+      ],
+      "valid_ground": true,
+      "minimum_y": 67.38852128210962,
+      "maximum_y": 67.99359219640716,
+      "spread": 0.6050709142975421,
+      "minimum_normal_y": 0.9913719667803217
+    },
+    {
+      "offset": [
+        6,
+        -6
+      ],
+      "valid_ground": true,
+      "minimum_y": 65.6372232509524,
+      "maximum_y": 66.2255944246219,
+      "spread": 0.5883711736695005,
+      "minimum_normal_y": 0.991188892192892
+    },
+    {
+      "offset": [
+        -6,
+        -6
+      ],
+      "valid_ground": true,
+      "minimum_y": 66.4971823733215,
+      "maximum_y": 67.09709635721984,
+      "spread": 0.5999139838983467,
+      "minimum_normal_y": 0.9899071456637262
+    }
+  ],
+  "new_grid": {
+    "rings": [
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      32,
+      36,
+      40,
+      48
+    ],
+    "angles_per_ring": 32,
+    "samples_per_footprint": 25,
+    "half_extents": [
+      1.85,
+      1.6
+    ],
+    "max_spread": 0.15,
+    "min_normal_y": 0.94
+  },
+  "terrain_valid_candidates": [
+    {
+      "radius": 30,
+      "angle_index": 20,
+      "position": [
+        320.8815965644036,
+        70.09054670590628,
+        -17152.600796564402
+      ],
+      "valid_ground": true,
+      "minimum_y": 69.91819748830962,
+      "maximum_y": 70.06554670590627,
+      "spread": 0.14734921759665554,
+      "minimum_normal_y": 0.9989091837664053
+    },
+    {
+      "radius": 32,
+      "angle_index": 20,
+      "position": [
+        319.4673830020305,
+        70.10386567782612,
+        -17151.18658300203
+      ],
+      "valid_ground": true,
+      "minimum_y": 69.99938480304337,
+      "maximum_y": 70.07886567782612,
+      "spread": 0.07948087478274601,
+      "minimum_normal_y": 0.9994453135635152
+    },
+    {
+      "radius": 36,
+      "angle_index": 20,
+      "position": [
+        316.63895587728433,
+        70.10725337642091,
+        -17148.358155877282
+      ],
+      "valid_ground": true,
+      "minimum_y": 70.02754122385932,
+      "maximum_y": 70.08225337642091,
+      "spread": 0.05471215256159212,
+      "minimum_normal_y": 0.9996816484428208
+    },
+    {
+      "radius": 40,
+      "angle_index": 4,
+      "position": [
+        370.3790712474619,
+        63.42466059670235,
+        -17202.09827124746
+      ],
+      "valid_ground": true,
+      "minimum_y": 63.25705812066525,
+      "maximum_y": 63.399660596702354,
+      "spread": 0.14260247603710496,
+      "minimum_normal_y": 0.9988872790397247
+    },
+    {
+      "radius": 40,
+      "angle_index": 5,
+      "position": [
+        375.35358449210185,
+        63.65616379581045,
+        -17196.036809320784
+      ],
+      "valid_ground": true,
+      "minimum_y": 63.4878438225325,
+      "maximum_y": 63.63116379581045,
+      "spread": 0.1433199732779542,
+      "minimum_normal_y": 0.998937942951075
+    },
+    {
+      "radius": 40,
+      "angle_index": 6,
+      "position": [
+        379.04998130045146,
+        63.88924039928202,
+        -17189.1213372946
+      ],
+      "valid_ground": true,
+      "minimum_y": 63.73654965892433,
+      "maximum_y": 63.864240399282025,
+      "spread": 0.1276907403576928,
+      "minimum_normal_y": 0.9990981298690604
+    },
+    {
+      "radius": 40,
+      "angle_index": 7,
+      "position": [
+        381.32621121612925,
+        64.09496631599082,
+        -17181.617612880644
+      ],
+      "valid_ground": true,
+      "minimum_y": 63.9457770756525,
+      "maximum_y": 64.06996631599081,
+      "spread": 0.12418924033831047,
+      "minimum_normal_y": 0.9993107537341466
+    },
+    {
+      "radius": 40,
+      "angle_index": 8,
+      "position": [
+        382.0948,
+        64.2639677723892,
+        -17173.814
+      ],
+      "valid_ground": true,
+      "minimum_y": 64.10312190393653,
+      "maximum_y": 64.23896777238919,
+      "spread": 0.13584586845266244,
+      "minimum_normal_y": 0.9992726669885503
+    },
+    {
+      "radius": 40,
+      "angle_index": 9,
+      "position": [
+        381.32621121612925,
+        64.39690039428017,
+        -17166.010387119353
+      ],
+      "valid_ground": true,
+      "minimum_y": 64.23892322325338,
+      "maximum_y": 64.37190039428016,
+      "spread": 0.13297717102678064,
+      "minimum_normal_y": 0.9990095503970102
+    },
+    {
+      "radius": 48,
+      "angle_index": 1,
+      "position": [
+        351.45913545677416,
+        62.62255884992799,
+        -17220.891693459354
+      ],
+      "valid_ground": true,
+      "minimum_y": 62.45039619222215,
+      "maximum_y": 62.59755884992799,
+      "spread": 0.14716265770584158,
+      "minimum_normal_y": 0.9987943859366499
+    },
+    {
+      "radius": 48,
+      "angle_index": 2,
+      "position": [
+        360.46360475352435,
+        62.75688659066709,
+        -17218.16021756054
+      ],
+      "valid_ground": true,
+      "minimum_y": 62.60119490895447,
+      "maximum_y": 62.73188659066709,
+      "spread": 0.13069168171261936,
+      "minimum_normal_y": 0.9990485976966192
+    },
+    {
+      "radius": 48,
+      "angle_index": 3,
+      "position": [
+        368.76217118494094,
+        62.99366284138787,
+        -17213.724541390522
+      ],
+      "valid_ground": true,
+      "minimum_y": 62.834000581202595,
+      "maximum_y": 62.96866284138787,
+      "spread": 0.13466226018527294,
+      "minimum_normal_y": 0.9992952821099454
+    },
+    {
+      "radius": 48,
+      "angle_index": 4,
+      "position": [
+        376.0359254969543,
+        63.25945996464212,
+        -17207.75512549695
+      ],
+      "valid_ground": true,
+      "minimum_y": 63.09126960216357,
+      "maximum_y": 63.23445996464212,
+      "spread": 0.1431903624785491,
+      "minimum_normal_y": 0.9993902646392815
+    },
+    {
+      "radius": 48,
+      "angle_index": 7,
+      "position": [
+        389.1724934593551,
+        64.08284484198458,
+        -17183.178335456774
+      ],
+      "valid_ground": true,
+      "minimum_y": 63.9374463083279,
+      "maximum_y": 64.05784484198458,
+      "spread": 0.12039853365667597,
+      "minimum_normal_y": 0.9993055471252226
+    },
+    {
+      "radius": 48,
+      "angle_index": 8,
+      "position": [
+        390.0948,
+        64.17016325038104,
+        -17173.814
+      ],
+      "valid_ground": true,
+      "minimum_y": 64.08613866702848,
+      "maximum_y": 64.14516325038103,
+      "spread": 0.059024583352552895,
+      "minimum_normal_y": 0.999716522543803
+    },
+    {
+      "radius": 48,
+      "angle_index": 9,
+      "position": [
+        389.1724934593551,
+        64.19272379010359,
+        -17164.449664543223
+      ],
+      "valid_ground": true,
+      "minimum_y": 64.13218928266171,
+      "maximum_y": 64.16772379010358,
+      "spread": 0.03553450744186648,
+      "minimum_normal_y": 0.999681705780311
+    },
+    {
+      "radius": 48,
+      "angle_index": 10,
+      "position": [
+        386.4410175605418,
+        64.21757923884903,
+        -17155.445195246473
+      ],
+      "valid_ground": true,
+      "minimum_y": 64.10459901042105,
+      "maximum_y": 64.19257923884902,
+      "spread": 0.08798022842796627,
+      "minimum_normal_y": 0.999395271013845
+    }
+  ],
+  "limitation": "Terrain interpolation only. Other scene colliders, visibility, and actual Unity raycasts were not tested."
+}

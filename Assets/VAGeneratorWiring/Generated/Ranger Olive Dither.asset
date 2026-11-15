@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Ranger Olive Dither
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 16
+  m_Height: 16
+  m_CompleteImageSize: 1024
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 1024
+  _typelessdata: e9e9e9ffe5e5e5ffefefefffc7c7c7ffe2e2e2ffe1e1e1fff2f2f2ffbfbfbfffe9e9e9ffbebebeffdededefffefefeffd7d7d7fff1f1f1fffefefeffe9e9e9ffc9c9c9fff4f4f4ffd0d0d0ffd9d9d9ffdadadafff5f5f5fffcfcfcffe2e2e2fff8f8f8ffc5c5c5fff0f0f0ffd2d2d2fff2f2f2fff4f4f4ffcdcdcdffe5e5e5fffdfdfdffdededeffe9e9e9ffbfbfbffffdfdfdfffefefeffc6c6c6ffd9d9d9ffcdcdcdfff8f8f8fff6f6f6ffeeeeeeffe0e0e0ffd4d4d4ffbcbcbcffcdcdcdffd5d5d5ffecececffc1c1c1ffeaeaeaffd6d6d6ffdadadaffdcdcdcfff3f3f3ffe7e7e7ffc7c7c7ffcdcdcdffd7d7d7ffefefefffdadadaffcbcbcbfff4f4f4fff0f0f0fff7f7f7ffbababafff7f7f7ffc2c2c2fff9f9f9ffebebebffc9c9c9ffe8e8e8fff5f5f5ffc5c5c5ffe0e0e0fffdfdfdffc7c7c7ffbbbbbbffdededeffc3c3c3ffddddddfffbfbfbffc0c0c0ffecececffe1e1e1ffc9c9c9ffddddddffbcbcbcfff5f5f5ffd6d6d6fff0f0f0ffeaeaeaffedededffe9e9e9fff1f1f1ffe7e7e7ffbcbcbcfffdfdfdffe7e7e7ffd4d4d4ffc3c3c3ffc5c5c5ffdbdbdbffbbbbbbfff6f6f6ffbcbcbcffdfdfdfffcececefffafafafff4f4f4ffd9d9d9ffc5c5c5ffeeeeeeffcececeffccccccffdededeffc5c5c5ffc1c1c1ffc8c8c8ffe8e8e8ffdbdbdbfff5f5f5ffccccccffddddddfff9f9f9ffddddddfffafafaffc6c6c6ffd2d2d2fff8f8f8fffafafaffc9c9c9ffd3d3d3ffc3c3c3fffefefeffd2d2d2ffd9d9d9ffbebebefff4f4f4ffdfdfdfffe8e8e8ffc9c9c9ffc0c0c0ffbababafffbfbfbffe4e4e4fffbfbfbffd9d9d9ffd7d7d7ffcdcdcdffdbdbdbfffafafaffefefeffffefefefff7f7f7ffcdcdcdfff7f7f7fffdfdfdffc0c0c0ffd3d3d3ffc0c0c0ffd3d3d3fffafafaffbcbcbcfff9f9f9ffcacacafff1f1f1ffe5e5e5ffcfcfcffff8f8f8ffbebebeffc0c0c0ffcbcbcbffe7e7e7fffefefeffccccccffeeeeeeffccccccffe0e0e0ffcececeffe1e1e1ffdbdbdbffedededffbfbfbfffd7d7d7fffefefeffd8d8d8ffd3d3d3ffcbcbcbffeaeaeaffd9d9d9ffdbdbdbfffcfcfcffdbdbdbffd9d9d9ffcececeffcdcdcdffbebebeffc0c0c0ffebebebfff2f2f2ffd0d0d0ffc3c3c3ffddddddffc8c8c8ffd4d4d4ffe9e9e9ffc2c2c2fffefefeffe4e4e4ffddddddffe5e5e5ffd7d7d7fff1f1f1fff1f1f1ffe4e4e4ffe5e5e5fff4f4f4ffe4e4e4fff9f9f9fff0f0f0ffd7d7d7ffd3d3d3ffe3e3e3ffd9d9d9ffe1e1e1ffc3c3c3ffeeeeeeffc7c7c7ffe9e9e9fffefefeffeaeaeaffc6c6c6fff3f3f3ffdbdbdbffcbcbcbffd1d1d1ffcacacafff5f5f5ffbcbcbcffcfcfcfffd0d0d0ffd4d4d4ffe5e5e5ffc6c6c6fff3f3f3ffbebebeffc5c5c5ffe9e9e9fff3f3f3ffe8e8e8ffd7d7d7ffd9d9d9ffc5c5c5fffafafaff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

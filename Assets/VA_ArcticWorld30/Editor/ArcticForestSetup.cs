@@ -17,6 +17,40 @@ namespace VAArcticWorld30.Editor
         [Serializable] sealed class ForestMaterialSource { public string name="",texture="",wrapU="Repeat",wrapV="Repeat"; public float[] color=null; public bool doubleSided=false; }
         const string ForestName="Forest";
 
+        [MenuItem(Menu+"Enlarge Trees (Keep Map Size)",false,5)]
+        public static void EnlargeTreesKeepMapSize()
+        {
+            if(EditorApplication.isPlayingOrWillChangePlaymode)
+            {Debug.LogWarning("Stop Play mode before changing the forest tree size.");return;}
+            ArcticForest forest=null;
+            GameObject selected=Selection.activeGameObject;
+            if(selected!=null&&!EditorUtility.IsPersistent(selected))
+            {
+                forest=selected.GetComponentInParent<ArcticForest>();
+                if(forest==null)forest=selected.GetComponentInChildren<ArcticForest>(true);
+                if(forest==null)
+                {
+                    ArcticWorldRoot selectedWorld=selected.GetComponentInParent<ArcticWorldRoot>();
+                    if(selectedWorld!=null)forest=selectedWorld.GetComponentInChildren<ArcticForest>(true);
+                }
+            }
+            if(forest==null)
+            {
+                ArcticWorldRoot world=FindHillsWorld();
+                if(world!=null)forest=world.GetComponentInChildren<ArcticForest>(true);
+            }
+            if(forest==null)
+            {Debug.LogWarning("Select the existing Forest or its map first. Use Add Forest To Current World if no forest is present.");return;}
+            Undo.RecordObject(forest,"Enlarge forest trees");
+            forest.treeSizeMultiplier=3f;
+            forest.RefreshTreeSizes();
+            RecordResizeObject(forest);
+            EditorSceneManager.MarkSceneDirty(forest.gameObject.scene);
+            Selection.activeGameObject=forest.gameObject;
+            SceneView.RepaintAll();
+            Debug.Log("Tree Size Multiplier is now 3. The map size, tree positions, paths, lakes, bushes and rocks remain unchanged. Save the scene. Running this command again keeps the same tree size.",forest);
+        }
+
         [MenuItem(Menu+"Add Forest To Current World",false,3)]
         public static void AddForestToCurrentWorld()
         {
@@ -98,14 +132,15 @@ namespace VAArcticWorld30.Editor
                 TextAsset placements=AssetDatabase.LoadAssetAtPath<TextAsset>(placementPath);
                 if(placements==null)throw new InvalidDataException("Unity did not import forest_instances.bytes. Check the first import error.");
                 forestObject=new GameObject(ForestName);forestObject.transform.SetParent(world.transform,false);
-                ArcticForest forest=forestObject.AddComponent<ArcticForest>();forest.models=models;forest.placements=placements;forest.shaderVariants=variants;forest.Initialize();
+                ArcticForest forest=forestObject.AddComponent<ArcticForest>();forest.models=models;forest.placements=placements;forest.shaderVariants=variants;
+                SetNewForestDistances(forest,world);forest.Initialize();
                 if(forest.InstanceCount!=BitConverter.ToInt32(placementBytes,8))throw new InvalidDataException("Forest placement validation did not complete.");
                 EditorUtility.SetDirty(forest);AssetDatabase.SaveAssets();Undo.RegisterCreatedObjectUndo(forestObject,"Add snowy forest");
                 Selection.activeGameObject=forestObject;EditorSceneManager.MarkSceneDirty(world.gameObject.scene);success=true;
                 FrameForestSample(world,placementBytes);
                 if(!ForestInstancingKept())Debug.LogWarning(ForestBuildAdvice,forestObject);
                 if(variants.variantCount==0)Debug.LogWarning("The forest shader variant collection has no supported pass. Set Graphics > Shader Stripping > Instancing Variants to Keep All before making a player build.",forestObject);
-                Debug.Log("Added "+forest.InstanceCount.ToString("N0")+" forest instances in the marked zones. Forest is a separate child; terrain and soil paths are unchanged. Save the scene. Assign player roots under Collision Targets for a server without cameras.",forestObject);
+                Debug.Log("Added "+forest.InstanceCount.ToString("N0")+" forest instances across the map. Forest is a separate child; terrain and soil paths are unchanged. Save the scene. Assign both player roots under Collision Targets for co-op.",forestObject);
             }
             catch(OperationCanceledException){Debug.LogWarning("Forest creation cancelled; incomplete forest assets were removed.");}
             finally{EditorUtility.ClearProgressBar();if(!success){if(forestObject!=null)Object.DestroyImmediate(forestObject);AssetDatabase.DeleteAsset(folder);}}
@@ -149,7 +184,7 @@ namespace VAArcticWorld30.Editor
             if(best==float.MaxValue)return;
             SceneView view=SceneView.lastActiveSceneView;
             if(view==null)view=EditorWindow.GetWindow<SceneView>();
-            view.LookAt(world.transform.TransformPoint(point+Vector3.up*3f),Quaternion.Euler(12f,45f,0f),45f,false,true);
+            view.LookAt(world.transform.TransformPoint(point+Vector3.up*3f),Quaternion.Euler(12f,45f,0f),45f*UniformWorldScale(world.transform),false,true);
             view.Repaint();
         }
     }

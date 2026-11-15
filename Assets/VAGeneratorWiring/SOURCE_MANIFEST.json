@@ -1,0 +1,46 @@
+[
+  {
+    "path": "Assets/VAGeneratorWiring/Editor/GeneratorSetup.cs",
+    "sha256": "4A36CF8FCC1F0A1CF06BC4513C7FCB1A4C656438408E6CAE79381C5263B5D11C"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorAction.cs",
+    "sha256": "B3AFB0B860A93586FEFC027FD69C949A3F63570FA966F3AB0AFBF62BA2779459"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorModel.cs",
+    "sha256": "C773FFC4CE33531CB31D271F78D02FA0BE20B4B63B2322B56389D7937579AF75"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorPlayer.cs",
+    "sha256": "758D2CF83081315A41ADEC56FDC652A69361B021A550DF2E06A8B5CD82E421FB"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorPowerView.cs",
+    "sha256": "E13B82D41B0E8F7AF81412EBBEA5ADB7E957E9BE76781451B037BD4F3CC88B0D"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorPuzzleState.cs",
+    "sha256": "9B9C3C54E839A6C02FCF0B5F2C7D231C6E5AFC9F6E0C0556DC22785A3A3F8981"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorRadioPower.cs",
+    "sha256": "AF49E7CBF63B5EAE9B24E10E8AB9922C3B72DAAA92CBCABADFB0BF77D9F16D1F"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorWireGraphic.cs",
+    "sha256": "FB052980A89D1F1C40E91EFCEED02479FF6ED9C3465F87452CCA1FD998F75C55"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorWireHandle.cs",
+    "sha256": "08B0B9A83C975202A845CA9E12A823EB34986E91A821E9B295D6F08396CE7607"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorWireSocket.cs",
+    "sha256": "B000A4480F24C5689CD42AFF71A4F63B945D2815A111AE6969CFCBB497A706F1"
+  },
+  {
+    "path": "Assets/VAGeneratorWiring/Runtime/GeneratorWiringUI.cs",
+    "sha256": "3C91C9345BFEFCDACA99774C59BEF23E606C647A36F168D4A614DD17F33383B1"
+  }
+]

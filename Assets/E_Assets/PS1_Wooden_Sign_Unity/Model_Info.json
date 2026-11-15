@@ -1,0 +1,21 @@
+{
+  "triangles": 664,
+  "mesh_objects": 1,
+  "texture": [
+    512,
+    512
+  ],
+  "dimensions_m": [
+    1.8197181224822998,
+    0.3100000023841858,
+    1.684000015258789
+  ],
+  "lettering": [
+    "RANGER SERVICE",
+    "RED - B",
+    "BLUE - C",
+    "YELLOW - A",
+    "HOLD SAFETY",
+    "UNTIL ENGINE RUNS"
+  ]
+}

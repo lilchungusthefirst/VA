@@ -1,0 +1,15 @@
+{
+  "FBX_reimport": "PASS",
+  "triangles": 664,
+  "mesh_count": 1,
+  "UVs": "PASS",
+  "dimensions_m": [
+    1.8197181224822998,
+    1.6839998960494995,
+    0.3100000023841858
+  ],
+  "closed_mesh_components": "PASS",
+  "degenerate_faces": "NONE",
+  "Unity_editor": "NOT COMPLETED: batch editor exited during startup after licensing handshake errors; no import result produced",
+  "Unity_setup_CSharp_compilation": "PASS: compiled against installed Unity 6000.5.10f1 editor assemblies"
+}

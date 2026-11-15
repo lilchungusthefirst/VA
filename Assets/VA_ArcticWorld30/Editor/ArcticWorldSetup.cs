@@ -12,7 +12,7 @@ namespace VAArcticWorld30.Editor
 {
     public static partial class ArcticWorldSetup
     {
-        const string Menu = "VA Game/Arctic World 30 km/";
+        const string Menu = "VA Game/Arctic World 3 km/";
         const string HillsCache = "/GeneratedHills";
         const string HillsPrefab = "ArcticWorld30_Hills.prefab";
         const string HillsVariant = "rolling_hills";
@@ -21,7 +21,7 @@ namespace VAArcticWorld30.Editor
         static readonly Color Shadow = new Color(0.40f, 0.52f, 0.69f);
         static readonly Color Light = new Color(1f, 1f, 0.97f);
 
-        [Serializable] sealed class SpawnInfo { public float[] position = null; }
+        [Serializable] sealed class SpawnInfo { public float[] position = null; public float surface_height = float.NaN; }
         [Serializable] sealed class WorldInfo
         {
             public SpawnInfo player_start = null;
@@ -166,8 +166,9 @@ namespace VAArcticWorld30.Editor
             {
                 if (existing.terrainVariant != HillsVariant) continue;
                 ApplySoilPaths(existing);
+                ResizeWorldToThreeKm(existing, PackageFolder());
                 Selection.activeGameObject = existing.gameObject;
-                Debug.Log("The rolling-hills 30 km world is already in this scene. Selected it instead of adding an overlapping copy.", existing); return;
+                Debug.Log("The existing rolling-hills world is now 3 x 3 km. Its terrain, forest and paths were retained. Save the scene.", existing); return;
             }
             string folder = PackageFolder();
             string cached = FindCachedPrefab(folder);
@@ -176,6 +177,7 @@ namespace VAArcticWorld30.Editor
                 GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(cached);
                 GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
                 ApplySoilPaths(instance.GetComponent<ArcticWorldRoot>());
+                ResizeWorldToThreeKm(instance.GetComponent<ArcticWorldRoot>(), folder);
                 Undo.RegisterCreatedObjectUndo(instance, "Add Arctic World"); Selection.activeGameObject = instance;
                 EditorSceneManager.MarkSceneDirty(instance.scene); return;
             }
@@ -220,18 +222,19 @@ namespace VAArcticWorld30.Editor
                 for (int tz = 0; tz < tiles; tz++) for (int tx = 0; tx < tiles; tx++)
                 {
                     int current = tz * tiles + tx;
-                    if (EditorUtility.DisplayCancelableProgressBar("Building Rolling Hills World 30 km", "Section " + (current + 1) + " / " + tiles * tiles + " — rounded hills, collision and LODs", current / (float)(tiles * tiles))) throw new OperationCanceledException();
+                    if (EditorUtility.DisplayCancelableProgressBar("Building Rolling Hills World 3 km", "Section " + (current + 1) + " / " + tiles * tiles + " - rounded hills, collision and LODs", current / (float)(tiles * tiles))) throw new OperationCanceledException();
                     BuildTile(world, tx, tz, terrain, water, materials, climbLayer, buildFolder);
                 }
                 GameObject start = Child(root.transform, "Player Start - position marker"); start.transform.localPosition = spawn;
                 BuildSoilPaths(root.transform, folder, buildFolder);
+                ResizeWorldToThreeKm(info, folder);
                 string prefabPath = buildFolder + "/" + HillsPrefab;
                 PrefabUtility.SaveAsPrefabAssetAndConnect(root, prefabPath, InteractionMode.AutomatedAction);
                 AssetDatabase.SaveAssets();
-                Undo.RegisterCreatedObjectUndo(root, "Build Arctic World 30 km");
+                Undo.RegisterCreatedObjectUndo(root, "Build Arctic World 3 km");
                 Selection.activeGameObject = root; EditorSceneManager.MarkSceneDirty(root.scene);
                 completed = true;
-                Debug.Log("Created the rolling-hills 30,000 x 30,000 metre Arctic world. Disable your older flat or mountain world in the Hierarchy before playing. Select your player and use Configure Selected Player, then Move Selected Player To Start. No climbing layer or movement changes were needed. World prefab: " + prefabPath, root);
+                Debug.Log("Created the rolling-hills 3,000 x 3,000 metre Arctic world with the original terrain and path layout at one-tenth source scale. Disable older worlds before playing. Use Add Forest To Current World, then select your player and use Move Selected Player To Start. World prefab: " + prefabPath, root);
             }
             catch (OperationCanceledException) { Debug.LogWarning("World build cancelled. The incomplete generated assets and new world were removed."); }
             finally
@@ -247,7 +250,7 @@ namespace VAArcticWorld30.Editor
             BuildRollingHillsWorld();
             ArcticWorldRoot root = FindHillsWorld();
             if (root == null) throw new InvalidOperationException("Validation: no world was built.");
-            if (Math.Abs(root.widthMetres - 30000f) > 0.01f) throw new InvalidOperationException("Validation: wrong footprint.");
+            if (Math.Abs(root.widthMetres - 3000f) > 0.01f || Math.Abs(SourceWorldWidth * UniformWorldScale(root.transform) - 3000f) > 0.01f) throw new InvalidOperationException("Validation: wrong 3 km footprint.");
             LODGroup[] groups = root.GetComponentsInChildren<LODGroup>(true);
             if (groups.Length != 225) throw new InvalidOperationException("Validation: expected 225 LOD sections.");
             long colliderTriangles = 0; int climbColliders = 0, groundColliders = 0; float maximumSlope = 0f;
@@ -438,9 +441,9 @@ namespace VAArcticWorld30.Editor
             GameObject player = SelectedPlayer(); if (player == null) return;
             int count = 0;
             foreach (Camera camera in player.GetComponentsInChildren<Camera>(true))
-            { Undo.RecordObject(camera, "Set Arctic camera distance"); camera.farClipPlane = Mathf.Max(camera.farClipPlane, 45000f); EditorUtility.SetDirty(camera); count++; }
+            { Undo.RecordObject(camera, "Set Arctic camera distance"); camera.farClipPlane = 4500f; EditorUtility.SetDirty(camera); count++; }
             EditorSceneManager.MarkSceneDirty(player.scene);
-            Debug.Log("Configured " + count + " player camera(s) for the 30 km rolling-hills world. No movement, input, stamina, climbing masks or project layers were changed.", player);
+            Debug.Log("Configured " + count + " player camera(s) for the 3 km rolling-hills world. No movement, input, stamina, climbing masks or project layers were changed.", player);
         }
         [MenuItem(Menu + "Move Selected Player To Start", false, 21)]
         public static void MoveSelectedPlayerToStart()
@@ -448,6 +451,7 @@ namespace VAArcticWorld30.Editor
             GameObject player = SelectedPlayer(); if (player == null) return;
             ArcticWorldRoot world = FindHillsWorld();
             if (world == null) { Debug.LogWarning("Build and enable the rolling-hills world first."); return; }
+            UpdateStartForWorldScale(world, PackageFolder());
             Undo.RecordObject(player.transform, "Move player to Arctic start"); player.transform.position = world.transform.TransformPoint(world.playerStart);
             EditorSceneManager.MarkSceneDirty(player.scene); Selection.activeGameObject = player;
             Debug.Log("Moved the selected player to the rolling-hills world's dry lakeshore start. Disable older flat or mountain worlds before playing. Adjust height for your character's collider if required.", player);

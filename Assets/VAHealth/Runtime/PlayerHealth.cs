@@ -97,6 +97,16 @@ namespace VAHealth
             }
             HealthChanged?.Invoke();
         }
+        // Returns the HP actually restored. Food and water cannot revive a downed player.
+        public float Heal(float amount)
+        {
+            if (!Application.isPlaying) return 0f;
+            float restored = HealthRules.HealingAmount(currentHealth, maxHealth, amount, IsUnconscious);
+            if (restored <= 0f) return 0f;
+            currentHealth += restored;
+            HealthChanged?.Invoke();
+            return restored;
+        }
         private void EnsureDamageAudio()
         {
             if (damageAudio != null) return;

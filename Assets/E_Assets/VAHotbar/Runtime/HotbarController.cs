@@ -30,6 +30,7 @@ namespace VAHotbar
         public int SelectedIndex => Slots.SelectedIndex;
         public string Prompt { get; private set; } = "";
         private HotbarPickup target;
+        private int pickupSuppressedFrame = -1;
         // Optional backpack integration. A standalone hotbar still works as before.
         public Func<item_behaviour, bool> overflowReceiver;
         public Func<bool> overflowHasSpace;
@@ -64,7 +65,7 @@ namespace VAHotbar
             if (target == null) Prompt = "";
             else if (Slots.IsFull && (overflowHasSpace == null || !overflowHasSpace())) Prompt = overflowReceiver == null ? "HOTBAR FULL" : "INVENTORY FULL";
             else Prompt = "[ F ]  Pick up " + target.item.itemName;
-            if (target != null && PickupPressed() && target.TryCollect(this))
+            if (target != null && Time.frameCount != pickupSuppressedFrame && PickupPressed() && target.TryCollect(this))
             {
                 target = null;
                 Prompt = "";
@@ -92,6 +93,8 @@ namespace VAHotbar
         public void SelectSlot(int zeroBasedIndex) => Slots.Select(zeroBasedIndex);
         public item_behaviour RemoveSelected() => Slots.RemoveSelected();
         public void SetInputEnabled(bool value) { inputEnabled = value; }
+        // A non-modal puzzle action uses F earlier in this frame. Selection and input stay enabled.
+        public void SuppressPickupThisFrame() { pickupSuppressedFrame = Time.frameCount; }
         private void Refresh()
         {
             if (view != null) view.Refresh();

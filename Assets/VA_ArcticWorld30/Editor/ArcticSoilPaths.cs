@@ -34,11 +34,7 @@ namespace VAArcticWorld30.Editor
                 catch { AssetDatabase.DeleteAsset(folder); throw; }
                 Undo.RegisterCreatedObjectUndo(world.transform.Find(PathsName).gameObject, "Add soil paths");
             }
-            WorldInfo info = JsonUtility.FromJson<WorldInfo>(File.ReadAllText(package + "/Data/world_info.json"));
-            Undo.RecordObject(world, "Update pathway player start");
-            world.playerStart = new Vector3(info.player_start.position[0], info.player_start.position[1], info.player_start.position[2]);
-            Transform marker = world.transform.Find("Player Start - position marker");
-            if (marker != null) { Undo.RecordObject(marker, "Move start marker"); marker.localPosition = world.playerStart; }
+            UpdateStartForWorldScale(world, package);
             EditorUtility.SetDirty(world); if(PrefabUtility.IsPartOfPrefabInstance(world)) PrefabUtility.RecordPrefabInstancePropertyModifications(world);
             AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(world.gameObject.scene);
             Selection.activeGameObject = world.gameObject;

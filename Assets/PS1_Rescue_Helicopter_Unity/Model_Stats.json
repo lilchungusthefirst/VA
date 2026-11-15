@@ -1,0 +1,10 @@
+{
+  "triangles": 1228,
+  "mesh_objects": 3,
+  "atlas": "256x256",
+  "rotor_pivots": [
+    "MainRotor_Pivot",
+    "TailRotor_Pivot"
+  ],
+  "units": "metres"
+}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb5c7c9a8213720449ec61d63b3178ea, type: 3}
+  m_Name: Ranger Lantern
+  m_EditorClassIdentifier: Assembly-CSharp::item_behaviour
+  itemName: Ranger Lantern
+  icon: {fileID: 21300000, guid: 79c799031928d3b48b0597467c18e044, type: 3}
+  maxStack: 1
+  iPrefrab: {fileID: 6154040438035906941, guid: 05d33fa397736794aa1ea07d6b9960ac, type: 3}
+  handHeld: {fileID: 6996422247504365275, guid: bc3d363cfd487934596989b6fe5b77bf, type: 3}

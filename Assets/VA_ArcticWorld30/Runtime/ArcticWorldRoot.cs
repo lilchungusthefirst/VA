@@ -5,6 +5,7 @@ namespace VAArcticWorld30
     [DisallowMultipleComponent]
     public sealed class ArcticWorldRoot : MonoBehaviour
     {
+        [Tooltip("Physical map width after the editor resize. Source meshes retain their original local coordinates.")]
         public float widthMetres = 30000f;
         public float walkableAngle = 55f;
         public int climbingLayer = -1;
@@ -14,6 +15,6 @@ namespace VAArcticWorld30
         // mistaken for the current rolling-hills terrain during an upgrade.
         public string terrainVariant = "";
         public Vector3 playerStart;
-        [TextArea] public string notes = "30000 x 30000 metres. Rounded snowy hills and gentle valleys with slopes below 18 degrees. Static collision remains at full resolution; render detail changes with distance.";
+        [TextArea] public string notes = "Original terrain coordinates are retained for compatible upgrades. Use Resize Current World To 3 km to scale terrain, forest, lakes and paths together. Existing tree-size multipliers, slopes and geometry remain unchanged.";
     }
 }

@@ -1,0 +1,23 @@
+{
+  "triangles": 3584,
+  "meshes": {
+    "PS1_Generator": {
+      "triangles": 3393,
+      "dimensions_m": [
+        3.2340738773345947,
+        1.912771224975586,
+        2.7680001258850098
+      ]
+    },
+    "PS1_Electrical_Box": {
+      "triangles": 191,
+      "dimensions_m": [
+        0.6630001664161682,
+        0.3712160885334015,
+        1.888108730316162
+      ]
+    }
+  },
+  "texture": "512x512",
+  "transport": "Blender MCP registered execute_blender_code via local-file addon dispatcher"
+}

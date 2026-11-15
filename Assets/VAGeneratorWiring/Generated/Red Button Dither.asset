@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Red Button Dither
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 16
+  m_Height: 16
+  m_CompleteImageSize: 1024
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 1024
+  _typelessdata: e6e6e6ffbcbcbcffd4d4d4ffefefefffe9e9e9fff2f2f2fff9f9f9ffbfbfbfffd8d8d8ffd0d0d0ffbdbdbdffd7d7d7ffbdbdbdffefefefffe3e3e3ffd8d8d8ffd4d4d4ffe4e4e4ffccccccffe8e8e8ffc8c8c8ffd3d3d3ffe5e5e5fff7f7f7ffebebebfff6f6f6ffbfbfbfffc1c1c1ffccccccffcacacaffdfdfdfffc1c1c1ffc6c6c6ffdbdbdbfffefefefffefefeffd0d0d0ffe5e5e5fff3f3f3ffd0d0d0ffedededffd2d2d2ffecececffdfdfdfffdcdcdcffe5e5e5ffd2d2d2ffcbcbcbffc8c8c8ffdadadafff6f6f6fff1f1f1fffcfcfcffbebebeffc0c0c0ffcdcdcdffd6d6d6ffdcdcdcffbdbdbdfff1f1f1ffedededfff2f2f2fff1f1f1ffc8c8c8fff0f0f0fffbfbfbffcbcbcbffe1e1e1ffefefefffe4e4e4ffc2c2c2ffedededffefefeffffbfbfbfffafafafff4f4f4ffe5e5e5ffc0c0c0ffd4d4d4ffc0c0c0ffdededefff2f2f2fff8f8f8fff1f1f1ffd2d2d2ffedededffc4c4c4ffc2c2c2ffd4d4d4ffebebebffe1e1e1fff3f3f3ffe1e1e1ffbbbbbbffe2e2e2fffafafaffdfdfdfffdededeffedededffe0e0e0ffd4d4d4fff0f0f0ffdadadaffe3e3e3ffd2d2d2ffc2c2c2ffbbbbbbffbababaffc2c2c2ffcbcbcbffe6e6e6ffd0d0d0ffc1c1c1fffcfcfcffcdcdcdfff9f9f9fff9f9f9ffbababafff4f4f4ffbcbcbcfff1f1f1ffc3c3c3ffc6c6c6ffbebebeffbcbcbcffcdcdcdffc5c5c5ffeeeeeeffd3d3d3ffbababaffcececeffc0c0c0ffd1d1d1fff3f3f3ffebebebffedededffd2d2d2ffcececeffd9d9d9ffc9c9c9ffebebebffc3c3c3fffefefeffc3c3c3ffbebebeffcbcbcbffebebebffe3e3e3ffecececffe7e7e7ffbbbbbbffdfdfdfffe9e9e9ffeaeaeaffeeeeeeffcbcbcbffe3e3e3ffd5d5d5ffe1e1e1ffbebebefffcfcfcffccccccffe6e6e6ffc2c2c2fffbfbfbffdfdfdffffdfdfdffcdcdcdffcbcbcbffdfdfdfffe1e1e1ffe4e4e4ffe0e0e0ffe4e4e4ffd0d0d0ffe7e7e7ffc3c3c3ffbdbdbdffbababaffefefefffe1e1e1ffe0e0e0ffbbbbbbffeaeaeafffefefeffeeeeeeffd6d6d6ffe5e5e5ffbebebeffdadadaffc3c3c3fffbfbfbffecececffd4d4d4ffccccccffd9d9d9ffdbdbdbfff5f5f5ffc7c7c7ffddddddffccccccffd8d8d8ffd2d2d2ffc7c7c7ffc0c0c0ffd5d5d5fffefefeffbfbfbfffd4d4d4ffc0c0c0ffc1c1c1ffe0e0e0ffd5d5d5fff0f0f0ffdcdcdcffd5d5d5ffcacacafffbfbfbffc3c3c3ffc6c6c6ffc3c3c3ffd2d2d2ffc8c8c8fff0f0f0ffd6d6d6ffe4e4e4fff6f6f6ffc5c5c5ffd1d1d1fff6f6f6ffc5c5c5ffccccccfff5f5f5ffdbdbdbffddddddffc3c3c3ffc8c8c8fff3f3f3ffe4e4e4ffe2e2e2ffefefefffd0d0d0ffcacacafffdfdfdffd2d2d2ffe2e2e2ffe0e0e0fffbfbfbfff7f7f7fff5f5f5ffc8c8c8ffdfdfdfffebebebffbababaffd4d4d4fff8f8f8ff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

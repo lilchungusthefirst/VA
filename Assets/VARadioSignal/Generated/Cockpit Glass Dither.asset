@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cockpit Glass Dither
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 16
+  m_Height: 16
+  m_CompleteImageSize: 1024
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 1024
+  _typelessdata: edededffefefeffff9f9f9ffc0c0c0ffcfcfcfffc9c9c9ffcbcbcbffc4c4c4ffcfcfcfffcececefff3f3f3ffbcbcbcffefefefffddddddffe6e6e6ffbdbdbdfffefefeffcbcbcbffbababaffc1c1c1ffc7c7c7fff9f9f9ffd4d4d4fff9f9f9fffafafaffcdcdcdffe9e9e9ffc3c3c3ffd9d9d9fff8f8f8ffc5c5c5ffdededeffe6e6e6ffc3c3c3ffeeeeeefff4f4f4ffd9d9d9ffc5c5c5ffbdbdbdffd7d7d7ffcdcdcdffbababaffdfdfdfffc2c2c2ffbababaffd8d8d8ffcececeffd6d6d6fffbfbfbffd4d4d4ffc1c1c1ffc8c8c8ffd0d0d0ffd5d5d5ffbbbbbbfff2f2f2ffd3d3d3fffefefeffc4c4c4ffb9b9b9ffdfdfdfffbfbfbfffeaeaeaffd6d6d6ffc0c0c0ffccccccffd5d5d5ffe4e4e4ffedededfff0f0f0ffe3e3e3fff1f1f1ffc6c6c6ffe2e2e2fff3f3f3ffc5c5c5ffd1d1d1ffc9c9c9fff7f7f7ffdadadafffefefeffcbcbcbffc7c7c7ffbcbcbcffeeeeeefffbfbfbffc6c6c6ffc9c9c9ffc0c0c0fffbfbfbffd9d9d9ffd9d9d9ffb8b8b8ffbbbbbbfff7f7f7ffc5c5c5ffcfcfcfffc1c1c1ffb9b9b9ffecececffbababaffe9e9e9ffe7e7e7ffc3c3c3fff0f0f0ffcfcfcfffbababaffedededffe0e0e0fff5f5f5ffd8d8d8ffc1c1c1ffbebebeffe9e9e9ffb9b9b9ffccccccfff7f7f7ffe6e6e6ffe7e7e7ffc4c4c4ffbebebeffc4c4c4ffdbdbdbfff1f1f1ffcececeffc1c1c1fff0f0f0ffc2c2c2ffe9e9e9ffe5e5e5fff4f4f4ffc8c8c8ffc8c8c8ffc3c3c3ffd7d7d7ffcdcdcdffe2e2e2ffbcbcbcffcacacaffd6d6d6fff8f8f8ffd7d7d7ffe7e7e7ffc9c9c9ffdadadaffd0d0d0ffd3d3d3ffcececeffb9b9b9ffe3e3e3ffccccccffe8e8e8ffd9d9d9fff4f4f4ffe6e6e6fff5f5f5ffc5c5c5fff5f5f5fff3f3f3ffe6e6e6ffdededefff7f7f7ffbbbbbbfffafafaffb8b8b8ffc8c8c8fff7f7f7fffafafaffc9c9c9ffebebebffe8e8e8fff3f3f3ffd3d3d3ffc8c8c8ffcacacaffe5e5e5ffdbdbdbffcacacaffcececefffdfdfdffedededffdadadaffc0c0c0ffbebebeffd1d1d1ffc4c4c4ffeeeeeeffd3d3d3ffdbdbdbffe0e0e0ffc0c0c0ffebebebffc7c7c7ffe3e3e3fff7f7f7ffb9b9b9ffd4d4d4ffecececffc9c9c9ffcacacaffd7d7d7ffd7d7d7ffbcbcbcffcdcdcdfff9f9f9ffd8d8d8ffcdcdcdffc8c8c8ffe1e1e1ffb9b9b9ffd2d2d2fff9f9f9ffdededefff5f5f5fff8f8f8ffbcbcbcffeeeeeefffcfcfcffe0e0e0fff2f2f2ffd8d8d8ffdcdcdcffd6d6d6ffe8e8e8ffe3e3e3fffcfcfcffe3e3e3ffeeeeeeffcfcfcfffc8c8c8ffc8c8c8ffeeeeeeffb9b9b9ffbcbcbcffddddddffcdcdcdffd5d5d5fff2f2f2ffc3c3c3fff7f7f7fff6f6f6ffddddddfff0f0f0ffdadadaffc6c6c6ffc5c5c5ffc4c4c4ffd1d1d1ffe9e9e9fff3f3f3ffc9c9c9ffd7d7d7ffc3c3c3ffd5d5d5fff0f0f0fff9f9f9ff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

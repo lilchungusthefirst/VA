@@ -1,0 +1,22 @@
+{
+  "fbx": {
+    "reimport": "PASS",
+    "triangles": 3584,
+    "mesh_count": 2,
+    "UVs": "PASS",
+    "nondegenerate_faces": "PASS",
+    "metre_dimensions": "PASS",
+    "embedded_textures": 2
+  },
+  "glb": {
+    "reimport": "PASS",
+    "triangles": 3584,
+    "mesh_count": 2,
+    "UVs": "PASS",
+    "nondegenerate_faces": "PASS",
+    "metre_dimensions": "PASS",
+    "embedded_textures": 1
+  },
+  "Unity_editor": "UNAVAILABLE: isolated Unity editor process did not start or produce a log. Prefab and shader not runtime-tested.",
+  "Unity_CSharp_compile": "PASS: compiled against installed Unity 6000.5.10f1 editor and engine assemblies"
+}
