@@ -1,101 +1,96 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Inventory : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class Inventory : MonoBehaviour
 {
- public bool hovering;
+    private InputSystem_Actions controls;
+    
+    public GameObject hotBarObject;
+    public GameObject inventorySlotParent;
+    public bool invOpen = false;
 
- private item_behaviour heldItem;
- private int itemAmount;
+    private List<slot> inventorySlots = new List<slot>();
+    private List<slot> hotBarSlots = new List<slot>();
+    private List<slot> allSlots = new List<slot>();
 
- private Image iconImage;
- private TextMeshProUGUI amountText;
+    public item_behaviour woodItem;
+    public item_behaviour axeItem;
 
- private void Awake()
- {
-  iconImage = transform.GetChild(0).GetComponent<Image>();
-  amountText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
- }
+    private void Awake()
+    {
+        inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<slot>());
+        hotBarSlots.AddRange(hotBarObject.GetComponentsInChildren<slot>());
+        inventorySlotParent.SetActive(invOpen);
+        GetComponent<RawImage>().enabled = invOpen;
+        allSlots.AddRange(inventorySlots);
+        allSlots.AddRange(hotBarSlots);
+        controls = new InputSystem_Actions();
+        controls.Enable();
+    }
+    private void Update()
+    {
+        if (controls.Pbody.Tab.WasPressedThisFrame())
+        {
+            invOpen = !invOpen;
+            inventorySlotParent.SetActive(invOpen);
+            GetComponent<RawImage>().enabled = invOpen;
+            Debug.Log("inv open");
+        }
+            if (controls.Pbody.pickup.WasPressedThisFrame())
+            {
+                AddItem(woodItem, 1);
+                Debug.Log("Added item successfully!");
+            }
+    }
 
- public item_behaviour GetItem()
- {
-  return heldItem;
- }
+    public void AddItem(item_behaviour itemToAdd, int amount)
+    {
+        int remaining = amount;
 
- public int GetAmount()
- {
-  return itemAmount;
- }
+        // 1. Try filling existing stacks
+        foreach (slot slot in allSlots)
+        {
+            if (slot.HasItem() && slot.GetItem() == itemToAdd)
+            {
+                int currentAmount = slot.GetAmount();
+                int maxStack = itemToAdd.maxStack;
 
- public void SetItem(item_behaviour item, int amount = 1)
- {
-  heldItem = item;
-  itemAmount = amount;
-  UpdateSlot();
-  
- }
+                if (currentAmount < maxStack)
+                {
+                    int spaceLeft = maxStack - currentAmount;
+                    int amountToAdd = Mathf.Min(spaceLeft, remaining);
 
- public void UpdateSlot()
- {
-  if (heldItem != null)
-  {
-   iconImage.enabled = true;
-   iconImage.sprite = heldItem.icon;
-   amountText.text = itemAmount.ToString();
-  }
-  else 
-   {
-   iconImage.enabled = false;
-   amountText.text = "";
-   }
- }
+                    slot.SetItem(itemToAdd, currentAmount + amountToAdd);
+                    remaining -= amountToAdd;
 
- public int addAmount(int amountToAdd)
- {
-  itemAmount+= amountToAdd;
-  UpdateSlot();
-  return itemAmount;
- }
+                    if (remaining <= 0)
+                    {
+                        return;
+                    }
+                }
+            }
+        }
 
- public int removeAmount(int amountToRemove)
- {
-  itemAmount-= amountToRemove;
-  if (itemAmount <= 0)
-  {
-   clearSlot();
-  }
-  else
-  {
-  UpdateSlot(); 
-  }
-  return itemAmount;
- }
+        // 2. Place remainder in empty slots
+        foreach (slot slot in allSlots)
+        {
+            if (!slot.HasItem())
+            {
+                int amountToPlace = Mathf.Min(itemToAdd.maxStack, remaining);
+                slot.SetItem(itemToAdd, amountToPlace);
+                remaining -= amountToPlace;
 
- public void clearSlot()
- {
-  heldItem = null; 
-  itemAmount = 0;
-  UpdateSlot();
- }
+                if (remaining <= 0)
+                {
+                    return;
+                }
+            }
+        }
 
- public bool hasItem()
- {
-  return heldItem != null;
- }
-
- public void OnPointerEnter(PointerEventData eventData)
- {
-  hovering = true;
- }
-
- public void OnPointerExit(PointerEventData eventData)
- {
-  hovering = true;
- }
+        if (remaining > 0)
+        {
+            Debug.Log("Inventory is full, could not add " + remaining + " of " + itemToAdd.itemName);
+        }
+    }
 }
-
-
-
