@@ -26,7 +26,10 @@ namespace VARadioSignal
         public Transform tailRotor;
         public Transform approachStart;
         public Transform rescueHover;
+        [Tooltip("Optional touchdown pose after the approach. Leave empty for a hovering rescue.")]
+        public Transform rescueLanding;
         [Min(1f)] public float approachSeconds = 14f;
+        [Min(1f)] public float landingSeconds = 6f;
         [Min(0f)] public float mainRotorDegreesPerSecond = 1300f;
         [Min(0f)] public float tailRotorDegreesPerSecond = 1800f;
         [Header("Audio")]
@@ -158,13 +161,16 @@ namespace VARadioSignal
                     // A small hovering motion remains tied to the current snapshot clock.
                     float clock = snapshot.phase == RadioPhase.Rescue
                         ? (float)snapshot.phaseSeconds : 22f + (float)snapshot.phaseSeconds;
-                    position.y += Mathf.Sin(clock * 2.4f) * .13f * smooth;
+                    float landing = rescueLanding == null ? 0f : snapshot.phase == RadioPhase.Rescue
+                        ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((clock - approachSeconds) / Mathf.Max(1f, landingSeconds))) : 1f;
+                    if (rescueLanding != null) position = Vector3.Lerp(position, rescueLanding.position, landing);
+                    position.y += Mathf.Sin(clock * 2.4f) * .13f * smooth * (1f - landing);
                     helicopter.position = position;
                     Vector3 forward = end - start;
                     forward.y = 0;
                     if (forward.sqrMagnitude > .001f)
                         helicopter.rotation = Quaternion.LookRotation(forward.normalized, Vector3.up) *
-                            Quaternion.Euler(-6f * (1f - smooth), 0, Mathf.Sin(clock * 1.3f) * .7f * smooth);
+                            Quaternion.Euler(-6f * (1f - smooth), 0, Mathf.Sin(clock * 1.3f) * .7f * smooth * (1f - landing));
                 }
             }
             // Seek the blade angle as well as the aircraft pose when entering mid-rescue.

@@ -1,0 +1,32 @@
+{
+  "fbx": {
+    "reimport": "PASS",
+    "triangles": 16127,
+    "mesh_parts": 18,
+    "UVs": "PASS",
+    "nondegenerate_faces": "PASS",
+    "metre_bounds": [
+      14.622337818145752,
+      12.921513080596924,
+      17.48999997973442
+    ],
+    "landmarks": "PASS",
+    "packed_texture_images": 4
+  },
+  "glb": {
+    "reimport": "PASS",
+    "triangles": 16127,
+    "mesh_parts": 18,
+    "UVs": "PASS",
+    "nondegenerate_faces": "PASS",
+    "metre_bounds": [
+      14.622337818145752,
+      12.921513080596924,
+      17.489999532699585
+    ],
+    "landmarks": "PASS",
+    "packed_texture_images": 2
+  },
+  "Unity_setup_script": "PASS: compiled against Unity 6000.5.10f1 editor assemblies",
+  "Unity_editor": "NOT COMPLETED: isolated editor stalled during licensing initialization; no prefab or gameplay validation was completed in Unity"
+}

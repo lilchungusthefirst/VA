@@ -1,0 +1,37 @@
+{
+  "triangles": 16127,
+  "mesh_parts": 18,
+  "materials": 4,
+  "textures": [
+    "Station_Atlas_256.png",
+    "Helipad_Marking_128.png"
+  ],
+  "size_m": [
+    14.622337818145752,
+    12.921513080596924,
+    17.489999532699585
+  ],
+  "helipad_height_m": 4.905,
+  "stair_width_m": 1.38,
+  "stair_count": 27,
+  "parts": {
+    "Ground_Snow": 4629,
+    "Building": 1044,
+    "Roof_Snow": 2880,
+    "Building_Details": 792,
+    "Door": 72,
+    "Helipad_Structure": 122,
+    "Helipad_Rails": 432,
+    "Beacon_Housings": 160,
+    "Beacon_Lenses": 100,
+    "Walkway": 240,
+    "Stairs": 960,
+    "Roof_Service_Rails": 216,
+    "Tower_Footings": 96,
+    "Tower_Lattice": 1680,
+    "Tower_Cables": 468,
+    "Antenna_Array": 524,
+    "Microwave_Dish": 104,
+    "Fence": 1608
+  }
+}
