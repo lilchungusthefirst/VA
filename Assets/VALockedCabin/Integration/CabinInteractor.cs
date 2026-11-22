@@ -28,6 +28,8 @@ namespace VALockedCabin
         private float successCloseAt = -1, pendingUntil = -1, nextSubmitAt;
         private int responseVersion;
         public bool IsViewing => active != null;
+        // Read-only observation for contextual help, including actions without a screen.
+        public int LastInteractionFrame { get; private set; } = -1;
 
         private void OnEnable()
         {
@@ -123,6 +125,7 @@ namespace VALockedCabin
                 if (!gameplay.CanInteract || !target.action.CanInteract(this)) return false;
                 if (gameplay.hotbar != null) gameplay.hotbar.SuppressPickupThisFrame();
                 target.action.Interact(this);
+                LastInteractionFrame = Time.frameCount;
                 return true;
             }
             CabinBookView requestedBook = target.kind == CabinInteractable.InteractionKind.Clue ? target.book : null;
@@ -151,6 +154,7 @@ namespace VALockedCabin
                 ui.ShowLock(target.title);
                 if (subscribedState.IsUnlocked) ShowSuccess();
             }
+            LastInteractionFrame = Time.frameCount;
             return true;
         }
 
@@ -272,3 +276,4 @@ namespace VALockedCabin
         }
     }
 }
+

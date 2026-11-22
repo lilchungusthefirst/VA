@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace VAMainMenu
 {
@@ -14,6 +15,8 @@ namespace VAMainMenu
         public Texture2D backgroundArtwork;
         public Font pixelFont;
         public string gameplayScenePath = "Assets/_Recovery/0 (1).unity";
+        [Header("Opening cinematic")]
+        public VideoClip introVideo;
         [Header("Menu audio")]
         public AudioClip clickSound;
         [Range(0f, 1f)] public float clickVolume = .55f;
@@ -180,9 +183,7 @@ namespace VAMainMenu
                 fade.alpha = Mathf.Clamp01(elapsed / .35f);
                 yield return null;
             }
-            Time.timeScale = 1f;
-            var operation = SceneManager.LoadSceneAsync(gameplayScenePath, LoadSceneMode.Single);
-            if (operation != null) while (!operation.isDone) yield return null;
+            VAIntroSequence.Begin(introVideo, gameplayScenePath);
         }
 
         public void QuitGame()
@@ -307,3 +308,4 @@ namespace VAMainMenu
         }
     }
 }
+

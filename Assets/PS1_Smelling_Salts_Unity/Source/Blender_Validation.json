@@ -1,0 +1,17 @@
+{
+  "meshes": [
+    {
+      "mesh": "Bottle_Body",
+      "triangles": 124,
+      "closed_manifold": true,
+      "outward_normals": true
+    },
+    {
+      "mesh": "Screw_Cap",
+      "triangles": 76,
+      "closed_manifold": true,
+      "outward_normals": true
+    }
+  ],
+  "packed_texture": true
+}

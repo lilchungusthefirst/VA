@@ -1,0 +1,10 @@
+{
+  "height_m": 0.144,
+  "width_m": 0.08,
+  "depth_m": 0.08,
+  "meshes": 2,
+  "triangles": 200,
+  "texture": "256 x 256, nearest/point",
+  "cap_separate": true,
+  "method": "Blender MCP execute_blender_code -> Blender MCP add-on dispatcher"
+}

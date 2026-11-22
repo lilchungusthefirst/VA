@@ -1,0 +1,4 @@
+Setup script compiled successfully against Unity 6000.5.10f1 editor assemblies.
+Unity editor testing was not completed: licensing service connection stalled.
+FBX and GLB reimport validation passed in Blender; see Export_Validation.json.
+The included setup menu creates the prefab and validates dimensions/materials/UVs when run in Unity.

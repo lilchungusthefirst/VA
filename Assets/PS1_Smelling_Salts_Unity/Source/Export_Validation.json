@@ -1,0 +1,28 @@
+[
+  {
+    "format": "FBX",
+    "mesh_count": 2,
+    "triangles": 200,
+    "bounds_m": [
+      0.07999999821186066,
+      0.08000001311302185,
+      0.1440000143067497
+    ],
+    "UVs": true,
+    "materials": true,
+    "finite_nonzero_geometry": true
+  },
+  {
+    "format": "GLB",
+    "mesh_count": 2,
+    "triangles": 200,
+    "bounds_m": [
+      0.07999999821186066,
+      0.07999999821186066,
+      0.14399999380111694
+    ],
+    "UVs": true,
+    "materials": true,
+    "finite_nonzero_geometry": true
+  }
+]
