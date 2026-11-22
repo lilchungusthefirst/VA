@@ -1,0 +1,29 @@
+VA ONLINE CO-OP - SMELLING SALTS UPDATE
+
+Both players must use this new version. Extract the complete ZIP, then open VA.exe.
+Player 1: Start the Game > Host Game, then share the private code.
+Player 2: Join Game > enter the code > Ready. The host chooses Start Together.
+
+REVIVING YOUR PARTNER
+Collect a smelling salts bottle with F. Two bottles are near the crash-site spawn;
+extra supplies are near the cabin and generator.
+Select the bottle in a hotbar slot (1-4). If it is in your backpack, use Tab to move
+it into the hotbar first. Stand within 2 metres of your unconscious partner,
+look toward their body, and press E. A wall blocks the revive.
+A successful revive consumes ONE bottle and restores 35 health.
+A failed attempt consumes nothing. Food and water cannot revive an unconscious player.
+Both the host and guest can revive each other. A guest who disconnects while down
+remains down on reconnect and can still be revived by the host.
+If both players are down, or no salts remain, use Esc to return to the menu and
+start a new adventure. Host exit ends the session; there is no persistent save.
+
+M opens the map. Tab opens the backpack. Esc opens the game menu.
+The online world keeps running while menus are open.
+
+TESTING
+17 recorded functional checks cover pickups, both revival directions, inventory
+consumption, range/obstruction rejection, disconnect/reconnect, an actual fatal
+fall, repeat use, and fainting with the backpack open. Normal selected-item-use
+handlers were exercised. Partner down/upright poses and item art references passed
+separate presentation checks. Tests used two local processes through real Unity
+Relay, with position fixtures; a two-computer full playthrough is still recommended.

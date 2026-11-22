@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 256555189ad167f4ca8347770cf1fd12, type: 3}
+  m_Name: VAMultiplayerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VAMultiplayerConfig
+  gameplayScene: Assets/_Recovery/0 (1).unity
+  menuScene: Assets/VAMainMenu/Scenes/MainMenu.unity
+  font: {fileID: 12800000, guid: 24a64384fbef5e646b64def7ce6e59e6, type: 3}
+  panel: {fileID: 21300000, guid: ca9436f58424f004582585dbbb8684a1, type: 3}
+  button: {fileID: 21300000, guid: 0d3be3ba8e61910468f69efac5c2de14, type: 3}
+  click: {fileID: 8300000, guid: 8c3a0651bce56d141b5c701948a6fe1b, type: 3}
+  intro: {fileID: 32900000, guid: 4c14704a5154e6d4fa6e298fc8b7cea3, type: 3}
+  partnerPrefab: {fileID: 4915176378327721229, guid: be488a1bee8d05742a3b7a0984014a65, type: 3}
+  smellingSalts: {fileID: 11400000, guid: afb22a23e7e46fe49bf11238dd243196, type: 2}
+  items:
+  - id: a2072c0b4f32af7418f7fdc5842f1fa1
+    asset: {fileID: 11400000, guid: a2072c0b4f32af7418f7fdc5842f1fa1, type: 2}
+  - id: 344ef9c479c6c374a9602f3465a0d733
+    asset: {fileID: 11400000, guid: 344ef9c479c6c374a9602f3465a0d733, type: 2}
+  - id: ba9715d61d42de648adea4731f59f80a
+    asset: {fileID: 11400000, guid: ba9715d61d42de648adea4731f59f80a, type: 2}
+  - id: afb22a23e7e46fe49bf11238dd243196
+    asset: {fileID: 11400000, guid: afb22a23e7e46fe49bf11238dd243196, type: 2}

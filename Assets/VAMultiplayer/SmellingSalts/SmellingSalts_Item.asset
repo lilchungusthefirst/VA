@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb5c7c9a8213720449ec61d63b3178ea, type: 3}
+  m_Name: SmellingSalts_Item
+  m_EditorClassIdentifier: Assembly-CSharp::item_behaviour
+  itemName: Smelling Salts
+  icon: {fileID: 21300000, guid: 2386d995caf8da74db1dda21e82c7e61, type: 2}
+  maxStack: 1
+  iPrefrab: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+  handHeld: {fileID: 0}

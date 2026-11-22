@@ -56,6 +56,13 @@ namespace VARadioSignal
             }
         }
 
+        public void BeginOnlineAuthority()
+        {
+            isAuthority = true; soloTesting = false;
+            model = new RadioModel(puzzleId, Guid.NewGuid().ToString("N"), false);
+            localSequences.Clear(); HasReplicaBaseline = false;
+            model.SetPowered(powerGate != null && powerGate.IsPowered, Now); Publish(true);
+        }
         public bool Register(RadioPlayer actor)
         {
             if (actor == null || string.IsNullOrWhiteSpace(actor.actorId) || actor.actorId.Length > 128) return false;
@@ -186,13 +193,14 @@ namespace VARadioSignal
             localSequences[actor.actorId] = Math.Max(current, lastAcceptedSequence);
             return true;
         }
-        public bool ApplyReplicaSnapshot(RadioSnapshot snapshot)
+        public bool ApplyReplicaSnapshot(RadioSnapshot snapshot, bool continuousDelivery = false)
         {
             if (isAuthority) return false;
             EnsureModel();
             long before = model.Snapshot.revision;
             if (!model.ApplyReplica(snapshot, out string error)) { LastError = error; return false; }
-            bool baseline = !HasReplicaBaseline || snapshot.revision > before + 1;
+            // Ordered transport updates can span authority ticks without being a reconnect baseline.
+            bool baseline = !HasReplicaBaseline || (!continuousDelivery && snapshot.revision > before + 1);
             HasReplicaBaseline = true; LastError = null;
             if (baseline || snapshot.revision != before) Publish(baseline);
             return true;

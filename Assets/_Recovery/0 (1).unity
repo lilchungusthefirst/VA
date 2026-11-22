@@ -1132,6 +1132,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 434813320}
+    - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 434813324}
   m_SourcePrefab: {fileID: 100100000, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
 --- !u!1 &22802135
 GameObject:
@@ -19453,6 +19456,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: a2072c0b4f32af7418f7fdc5842f1fa1, type: 2}
+--- !u!114 &434813324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434813318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 91fad7716b184acab3c1c3b786180f7e
 --- !u!1 &440751844
 GameObject:
   m_ObjectHideFlags: 0
@@ -20592,6 +20608,84 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 467942712}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &468051542
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_Name
+      value: Smelling Salts - Crash 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 472.98532
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 63.272327
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -17880.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.17364824
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 468051544}
+  m_SourcePrefab: {fileID: 100100000, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+--- !u!1 &468051543 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+  m_PrefabInstance: {fileID: 468051542}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &468051544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468051543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 7aa6ac71da704321bd8a39b0ab2ca0a3
 --- !u!1 &469361973
 GameObject:
   m_ObjectHideFlags: 0
@@ -21621,6 +21715,84 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 493060497}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &495267058
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_Name
+      value: Smelling Salts - Generator
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -303
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 61.130844
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16975.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.17364824
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 495267060}
+  m_SourcePrefab: {fileID: 100100000, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+--- !u!1 &495267059 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+  m_PrefabInstance: {fileID: 495267058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &495267060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495267059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 4f69bf2402f44335a5036e12ed08e220
 --- !u!1 &496020248
 GameObject:
   m_ObjectHideFlags: 0
@@ -25724,6 +25896,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: 344ef9c479c6c374a9602f3465a0d733, type: 2}
+--- !u!114 &596363489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6271385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 74f697a687a0438894dac0233ef7247f
 --- !u!1 &597109332
 GameObject:
   m_ObjectHideFlags: 0
@@ -26065,6 +26250,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1173416740}
+    - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1173416744}
   m_SourcePrefab: {fileID: 100100000, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
 --- !u!1 &604251299
 GameObject:
@@ -26170,6 +26358,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1332950976}
+    - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1332950980}
   m_SourcePrefab: {fileID: 100100000, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
 --- !u!1 &605464546
 GameObject:
@@ -30217,6 +30408,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: a2072c0b4f32af7418f7fdc5842f1fa1, type: 2}
+--- !u!114 &722157801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722157792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 002ba3bac08f4c50aff2fc51e0ba4235
 --- !u!1 &722278668
 GameObject:
   m_ObjectHideFlags: 0
@@ -34086,6 +34290,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: a2072c0b4f32af7418f7fdc5842f1fa1, type: 2}
+--- !u!114 &816810881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 816810875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 8b8a444aa61b44029bdf368779601921
 --- !u!1 &818067632
 GameObject:
   m_ObjectHideFlags: 0
@@ -35766,6 +35983,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3477214358466491344, guid: 46e12902d6a5dd3489309bfb1720cb63, type: 3}
       insertIndex: -1
       addedObject: {fileID: 878955624}
+    - targetCorrespondingSourceObject: {fileID: 3477214358466491344, guid: 46e12902d6a5dd3489309bfb1720cb63, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 878955628}
     - targetCorrespondingSourceObject: {fileID: 5641181727218755971, guid: 46e12902d6a5dd3489309bfb1720cb63, type: 3}
       insertIndex: -1
       addedObject: {fileID: 878955618}
@@ -35822,6 +36042,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: ba9715d61d42de648adea4731f59f80a, type: 2}
+--- !u!114 &878955628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705275472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 484dff33ff964ee8a27513d0bcfac694
 --- !u!1 &881045401
 GameObject:
   m_ObjectHideFlags: 0
@@ -35983,6 +36216,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
       insertIndex: -1
       addedObject: {fileID: 596363485}
+    - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 596363489}
   m_SourcePrefab: {fileID: 100100000, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
 --- !u!1 &883886550
 GameObject:
@@ -38200,6 +38436,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 722157797}
+    - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 722157801}
   m_SourcePrefab: {fileID: 100100000, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
 --- !u!1 &919690164
 GameObject:
@@ -41068,6 +41307,84 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 979239440}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &979411663
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_Name
+      value: Smelling Salts - Crash 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 471.7961
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 63.28605
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -17880.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.17364824
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 979411665}
+  m_SourcePrefab: {fileID: 100100000, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+--- !u!1 &979411664 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+  m_PrefabInstance: {fileID: 979411663}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &979411665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979411664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 7517ad2b75be4886847510006d8c20c0
 --- !u!1 &980190213
 GameObject:
   m_ObjectHideFlags: 0
@@ -49574,6 +49891,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: 344ef9c479c6c374a9602f3465a0d733, type: 2}
+--- !u!114 &1173416744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173416738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 5b762dfa7e2f4859a59aa50f4a536d46
 --- !u!1 &1173672999
 GameObject:
   m_ObjectHideFlags: 0
@@ -52494,6 +52824,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 816810877}
+    - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 816810881}
   m_SourcePrefab: {fileID: 100100000, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
 --- !u!1 &1239221409
 GameObject:
@@ -56039,6 +56372,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: 344ef9c479c6c374a9602f3465a0d733, type: 2}
+--- !u!114 &1332950980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332950974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 49447b8b30174d99bb88168cd1db6020
 --- !u!1 &1336769526
 GameObject:
   m_ObjectHideFlags: 0
@@ -59849,6 +60195,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1420739933}
+    - targetCorrespondingSourceObject: {fileID: 1535306571918977541, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1420739937}
   m_SourcePrefab: {fileID: 100100000, guid: 78137ae83b2ca2944886fe546b6645ac, type: 3}
 --- !u!4 &1420739931 stripped
 Transform:
@@ -59873,6 +60222,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: a2072c0b4f32af7418f7fdc5842f1fa1, type: 2}
+--- !u!114 &1420739937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1420739932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: ba009baf0c67408ba2831a3c6bdd389c
 --- !u!4 &1421940551 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6410446639011745472, guid: 39cc8ba762ced0541b5b8ad942ba428e, type: 3}
@@ -81962,6 +82324,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2040362154}
+    - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2040362158}
   m_SourcePrefab: {fileID: 100100000, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
 --- !u!1 &1737474508
 GameObject:
@@ -89606,6 +89971,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1911555863}
+    - targetCorrespondingSourceObject: {fileID: 2624134260189235941, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1911555867}
   m_SourcePrefab: {fileID: 100100000, guid: 498c1413178bc0f4fbbe16c2e455b031, type: 3}
 --- !u!4 &1911555861 stripped
 Transform:
@@ -89630,6 +89998,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: 344ef9c479c6c374a9602f3465a0d733, type: 2}
+--- !u!114 &1911555867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911555862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 9b877c5cf42d4ecb9b33bfbe67727629
 --- !u!1 &1914033238
 GameObject:
   m_ObjectHideFlags: 0
@@ -90103,7 +90484,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -14.192078}
+  m_AnchoredPosition: {x: 0, y: -14.192108}
   m_SizeDelta: {x: -999.23, y: 658.935}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1919959560
@@ -96290,6 +96671,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VAHotbar.HotbarPickup
   item: {fileID: 11400000, guid: 344ef9c479c6c374a9602f3465a0d733, type: 2}
+--- !u!114 &2040362158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040362152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 11aa7dfa957f40258eee95c2a89a8785
 --- !u!1 &2041284845
 GameObject:
   m_ObjectHideFlags: 0
@@ -96380,6 +96774,84 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041284845}
   m_Mesh: {fileID: 4300000, guid: c950bf91932a3d243b90a84d2e32e597, type: 2}
+--- !u!1001 &2041365957
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_Name
+      value: Smelling Salts - Cabin
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 322.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 69.49495
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -17605.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.17364824
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5203788879206903756, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2041365959}
+  m_SourcePrefab: {fileID: 100100000, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+--- !u!1 &2041365958 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
+  m_PrefabInstance: {fileID: 2041365957}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2041365959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041365958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89623d41f556d164699333c500b2bbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VAMultiplayer.VANetworkPickupId
+  id: 0dd9396b6ea448d0a4ddc03cf2ab516f
 --- !u!1 &2041879451
 GameObject:
   m_ObjectHideFlags: 0
@@ -101757,3 +102229,7 @@ SceneRoots:
   - {fileID: 1506285988}
   - {fileID: 496020250}
   - {fileID: 1085531470}
+  - {fileID: 979411663}
+  - {fileID: 468051542}
+  - {fileID: 2041365957}
+  - {fileID: 495267058}

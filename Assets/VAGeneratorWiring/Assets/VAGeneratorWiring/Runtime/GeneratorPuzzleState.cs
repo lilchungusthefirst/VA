@@ -49,6 +49,12 @@ namespace VAGeneratorWiring
             }
         }
 
+        public void BeginOnlineAuthority()
+        {
+            isAuthority = true; soloTesting = false;
+            model = new GeneratorModel(puzzleId, Guid.NewGuid().ToString("N"), false);
+            HasReplicaBaseline = false; Publish(true);
+        }
         public bool Register(GeneratorPlayer actor)
         {
             if (actor == null || string.IsNullOrWhiteSpace(actor.actorId)) return false;
@@ -176,13 +182,14 @@ namespace VAGeneratorWiring
             Publish(true);
             return true;
         }
-        public bool ApplyReplicaSnapshot(GeneratorSnapshot snapshot)
+        public bool ApplyReplicaSnapshot(GeneratorSnapshot snapshot, bool continuousDelivery = false)
         {
             if (isAuthority) return false;
             EnsureModel();
             long before = model.Snapshot.revision;
             if (!model.ApplyReplica(snapshot, out string error)) { LastError = error; return false; }
-            bool baseline = !HasReplicaBaseline || snapshot.revision > before + 1;
+            // Ordered transport updates can span authority ticks without being a reconnect baseline.
+            bool baseline = !HasReplicaBaseline || (!continuousDelivery && snapshot.revision > before + 1);
             HasReplicaBaseline = true; LastError = null;
             if (baseline || snapshot.revision != before) Publish(baseline);
             return true;

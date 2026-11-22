@@ -217,6 +217,20 @@ public class mvmt : MonoBehaviour
         if (handsScript != null) handsScript.ShowStamina(stamina, maxStamina);
     }
 
+    // Used only for an accepted online spawn/reconnect or host correction.
+    public void RestoreNetworkPose(Vector3 position, float yaw, float pitch)
+    {
+        xRotation = yaw; yRotation = Mathf.Clamp(pitch, -90, 90); freelookxRotation = 0;
+        moveInput = Vector2.zero; jumpRequested = false;
+        transform.SetPositionAndRotation(position, Quaternion.Euler(0, yaw, 0));
+        if (myRb != null)
+        {
+            myRb.position = position; myRb.rotation = transform.rotation;
+            if (!myRb.isKinematic) { myRb.linearVelocity = Vector3.zero; myRb.angularVelocity = Vector3.zero; }
+        }
+        if (cam != null) cam.localRotation = Quaternion.Euler(yRotation, 0, 0);
+    }
+
     void Jump()
     {
         jumpRequested = true; // Apply the jump in FixedUpdate, once per press.

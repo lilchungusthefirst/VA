@@ -29,6 +29,8 @@ namespace VAPause
         public AudioClip clickSound;
         [Header("Pixel-art menu skin")]
         public Sprite frameSkin, buttonSkin, trackSkin, fillSkin, handleSkin;
+        [NonSerialized] public bool keepWorldRunning;
+        [NonSerialized] public string onlineExitMessage;
         public string mainMenuScene = "Assets/VAMainMenu/Scenes/MainMenu.unity";
         public bool IsOpen { get; private set; }
         public string Page { get; private set; } = "Closed";
@@ -101,7 +103,7 @@ namespace VAPause
                 Move?.SetValue(movement,Vector2.zero);Jump?.SetValue(movement,false);
             }
             if(hotbar!=null)hotbar.inputEnabled=false;
-            ownsPause=true;IsOpen=true;Time.timeScale=0;AudioListener.pause=true;
+            ownsPause=true;IsOpen=true;if(!keepWorldRunning){Time.timeScale=0;AudioListener.pause=true;}
             Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
             overlay.SetActive(true);ShowMain();Click();return true;
         }
@@ -144,7 +146,7 @@ namespace VAPause
         private void Select(Selectable item){if(EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(item.gameObject);}
         private void ShowMain()
         {
-            Page="Main";heading.text="PAUSED";footer.text="[ESC] RESUME";
+            Page="Main";heading.text=keepWorldRunning?"GAME MENU":"PAUSED";footer.text=keepWorldRunning?"ONLINE - WORLD CONTINUES":"[ESC] RESUME";
             mainPage.SetActive(true);settingsPage.SetActive(false);confirmPage.SetActive(false);Select(resumeButton);
         }
         public void OpenSettings()
@@ -170,7 +172,7 @@ namespace VAPause
         {
             if(!IsOpen||IsLeaving)return;Click();quitting=quit;Page="Confirm";heading.text=quit?"QUIT GAME?":"RETURN TO MENU?";footer.text="[ESC] STAY IN GAME";
             mainPage.SetActive(false);settingsPage.SetActive(false);confirmPage.SetActive(true);
-            confirmText.text="Your current run will end.\nProgress is not saved.";
+            confirmText.text=keepWorldRunning&&!string.IsNullOrEmpty(onlineExitMessage)?onlineExitMessage:"Your current run will end.\nProgress is not saved.";
             leaveButton.GetComponentInChildren<Text>().text=quit?"QUIT GAME":"RETURN TO MENU";Select(stayButton);
         }
         public void ConfirmExit()

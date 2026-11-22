@@ -23,6 +23,7 @@ namespace VAHealth
         [Tooltip("Use the same Item asset assigned to Hotbar Pickup on the water bottle.")]
         public item_behaviour waterBottleItem;
         [Min(0)] public float waterBottleHealing = 10f;
+        public System.Func<item_behaviour, bool> NetworkUse;
         private bool usingItem;
 
         private void Awake()
@@ -51,6 +52,7 @@ namespace VAHealth
 
             var item = hotbar.SelectedItem;
             if (item == null) return false;
+            if (NetworkUse != null && NetworkUse(item)) return true;
             if (selectedItemUseHandler != null && selectedItemUseHandler.isActiveAndEnabled)
             {
                 // Apply the same re-entrancy guard to extensions as to consumption.

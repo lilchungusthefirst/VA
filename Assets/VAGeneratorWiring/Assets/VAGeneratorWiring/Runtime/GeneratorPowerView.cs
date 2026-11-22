@@ -50,8 +50,8 @@ namespace VAGeneratorWiring
                 if (powered && engineLoop != null && !engineSource.isPlaying) engineSource.Play();
                 if (!powered && engineSource.isPlaying) engineSource.Stop();
             }
-            // Snapshot jumps intentionally suppress historical install/connect/start sounds.
-            bool live = !baseline && previous != null && snapshot != null && snapshot.revision == previous.revision + 1;
+            // Authenticated live updates may span authority ticks; baselines suppress historical sounds.
+            bool live = !baseline && previous != null && snapshot != null;
             if (live)
             {
                 if (snapshot.starting && !previous.starting) Play(startupClip);

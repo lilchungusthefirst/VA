@@ -10,7 +10,8 @@ namespace VARouteDiscoveries
         public mvmt movement;
         public PlayerHealth health;
         public bool IsAlive => isActiveAndEnabled && (health == null || !health.IsUnconscious);
-        public bool IsBusy => movement != null && !movement.isActiveAndEnabled;
+        [System.NonSerialized] public bool remoteBusy;
+        public bool IsBusy => remoteBusy || (movement != null && !movement.isActiveAndEnabled);
         private void Awake()
         {
             if (movement == null) movement = GetComponent<mvmt>();

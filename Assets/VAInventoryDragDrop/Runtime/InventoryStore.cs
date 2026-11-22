@@ -38,6 +38,13 @@ namespace VAInventoryDragDrop
             else Notify();
             return true;
         }
+        // Apply an already validated host inventory atomically before notifying views.
+        public void ApplyNetworkSnapshot(T[] values)
+        {
+            if (values == null || values.Length != TotalSize) throw new ArgumentException("Expected 24 inventory slots.");
+            for (int i = 0; i < TotalSize; i++) Set(i, values[i]);
+            hotbar.NotifyChanged();
+        }
         private static bool Valid(int i) => i >= 0 && i < TotalSize;
         private void Set(int i, T item)
         {

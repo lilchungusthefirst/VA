@@ -160,6 +160,14 @@ namespace VAMainMenu
         {
             if (loading) return;
             PlayClick();
+            VAMultiplayer.VANetworkSession.Ensure().OpenMenu(this);
+        }
+
+        // Retained for direct Editor testing of the original offline flow.
+        public void StartOfflineGame()
+        {
+            if (loading) return;
+            PlayClick();
             if (string.IsNullOrEmpty(gameplayScenePath) || !Application.CanStreamedLevelBeLoaded(gameplayScenePath))
             {
                 status.text = "The game scene could not be opened.";

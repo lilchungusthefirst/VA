@@ -32,6 +32,8 @@ namespace VAHealth
         public event Action HealthChanged;
         public event Action BecameUnconscious;
         private Rigidbody body;
+        private readonly System.Collections.Generic.List<Behaviour> reviveControls = new System.Collections.Generic.List<Behaviour>();
+        private bool bodyWasKinematic;
         private readonly FallTracker fall = new FallTracker();
         private void Awake()
         {
@@ -82,8 +84,15 @@ namespace VAHealth
             }
             if (currentHealth <= 0f)
             {
+                reviveControls.Clear();
+                foreach (var control in inventoryControls) if (control != null && control.enabled && !reviveControls.Contains(control)) reviveControls.Add(control);
+                bodyWasKinematic = body != null && body.isKinematic;
                 IsUnconscious = true;
                 DisableControls(inventoryControls);
+                // Closing the backpack restores controls it temporarily suspended.
+                // Capture those restored states before disabling gameplay for the faint.
+                foreach (var control in gameplayControls) if (control != null && control.enabled && !reviveControls.Contains(control)) reviveControls.Add(control);
+                if (movement != null && movement.enabled && !reviveControls.Contains(movement)) reviveControls.Add(movement);
                 DisableControls(gameplayControls);
                 if (movement != null) movement.enabled = false;
                 if (freezeBodyWhenUnconscious && body != null)
@@ -106,6 +115,20 @@ namespace VAHealth
             currentHealth += restored;
             HealthChanged?.Invoke();
             return restored;
+        }
+        // Only an approved co-op revival calls this; ordinary food cannot revive.
+        public bool Revive(float restoredHealth)
+        {
+            if (!Application.isPlaying || !IsUnconscious || float.IsNaN(restoredHealth) || float.IsInfinity(restoredHealth) || restoredHealth <= 0) return false;
+            IsUnconscious = false;
+            currentHealth = Mathf.Clamp(restoredHealth, 1, maxHealth);
+            if (body != null) { body.isKinematic = bodyWasKinematic; if (!body.isKinematic) { body.linearVelocity = Vector3.zero; body.angularVelocity = Vector3.zero; } }
+            ResetFallTracking();
+            foreach (var control in reviveControls) if (control != null) control.enabled = true;
+            reviveControls.Clear();
+            Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
+            HealthChanged?.Invoke();
+            return true;
         }
         private void EnsureDamageAudio()
         {
