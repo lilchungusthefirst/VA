@@ -50,6 +50,13 @@ namespace VARadioSignal
         private bool replicaBaseline;
         public bool SoloTesting => state.soloTesting;
         public RadioSnapshot Snapshot => state.Copy();
+        // Primitive reads avoid defensive snapshot allocations in authority validation.
+        // Public snapshots still copy state, preserving the transport boundary.
+        internal long Revision => state.revision;
+        internal RadioPhase Phase => state.phase;
+        internal string RadioActor => state.radioActor;
+        internal string AntennaActor => state.antennaActor;
+        internal string AntennaTunedBy => state.antennaTunedBy;
 
         public RadioModel(string puzzleId, string sessionId, bool soloTesting = false)
         {

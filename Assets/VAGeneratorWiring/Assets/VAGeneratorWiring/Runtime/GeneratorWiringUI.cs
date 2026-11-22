@@ -16,7 +16,7 @@ namespace VAGeneratorWiring
         public event Action<int, int> Connected;
         public event Action Closed;
         public bool IsOpen { get; private set; }
-        public bool SoloTestMode { get; set; }
+        public bool SoloMode { get; set; }
 
         private static readonly Color Ink = new Color32(230, 226, 205, 255);
         private static readonly Color Muted = new Color32(144, 153, 149, 255);
@@ -184,8 +184,8 @@ namespace VAGeneratorWiring
             }
             progress.text = complete ? "03 / 03  VERIFIED" : count.ToString("00") + " / 03  CONNECTED";
             progress.color = complete ? Good : Amber;
-            instruction.text = complete ? (SoloTestMode ?
-                "SOLO TEST: LATCH LEVER WITH F, THEN WALK TO START" :
+            instruction.text = complete ? (SoloMode ?
+                "LATCH LEVER WITH F, THEN WALK TO START" :
                 "PLAYER 1: HOLD SAFETY LEVER    PLAYER 2: PRESS START") :
                 "DRAG A PLUG TO A TERMINAL // OR CLICK WIRE, THEN TERMINAL";
         }

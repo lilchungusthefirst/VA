@@ -27,6 +27,7 @@ namespace VAFieldMap
         private Text[] distances;
         private Text positionLabel;
         private Coroutine releasing;
+        private float nextMarkerRefresh;
         private const float MapSize = 530;
         private static readonly Color Ink = new Color32(218, 229, 230, 255);
         private static readonly Color Muted = new Color32(140, 162, 172, 255);
@@ -46,7 +47,7 @@ namespace VAFieldMap
             {
                 if (!gameplay.CanContinue || RescueStarted) Close();
                 else if (toggle || close) Close();
-                else RefreshMarkers();
+                else if (Time.unscaledTime >= nextMarkerRefresh) RefreshMarkers();
             }
             else if (toggle) TryOpen();
             if (hint != null) hint.SetActive(!IsOpen && CanOpen);
@@ -96,6 +97,7 @@ namespace VAFieldMap
         }
         private void RefreshMarkers()
         {
+            nextMarkerRefresh = Time.unscaledTime + .1f;
             if(gameplay==null || gameplay.movement==null)return;
             var player=gameplay.movement.transform;
             PlayerMapPosition=WorldToMap(player.position); PlayerHeading=player.eulerAngles.y;
@@ -139,7 +141,7 @@ namespace VAFieldMap
             var canvas=canvasObject.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=31000;
             var scaler=canvasObject.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
             var hintText=Label("Map key hint","[M] MAP",canvasObject.transform,Vector2.zero,new Vector2(148,38),22,Gold,TextAnchor.MiddleCenter);
-            hint=hintText.gameObject;var hintRect=hintText.rectTransform;hintRect.anchorMin=hintRect.anchorMax=Vector2.one;hintRect.pivot=Vector2.one;hintRect.anchoredPosition=new Vector2(-24,-24);
+            hint=hintText.gameObject;var hintRect=hintText.rectTransform;hintRect.anchorMin=hintRect.anchorMax=new Vector2(1,0);hintRect.pivot=new Vector2(1,0);hintRect.anchoredPosition=new Vector2(-24,24);
             var shade=Box("Map Overlay",canvasObject.transform,Vector2.zero,Vector2.zero,new Color(0.018f,.032f,.052f,.95f));
             shade.rectTransform.anchorMin=Vector2.zero;shade.rectTransform.anchorMax=Vector2.one;shade.raycastTarget=true;overlay=shade.gameObject;
             var frame=Box("Field Map Frame",shade.transform,Vector2.zero,new Vector2(1120,660),new Color32(16,27,37,255)).transform;

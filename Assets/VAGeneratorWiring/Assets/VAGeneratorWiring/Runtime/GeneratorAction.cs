@@ -28,12 +28,12 @@ namespace VAGeneratorWiring
             var s = puzzle.Snapshot;
             if (kind == GeneratorActionKind.Radio) return s.powered ? "RADIO POWER READY // PUZZLE 4" : "RADIO OFFLINE // REPAIR GENERATOR";
             if (s.powered) return "GENERATOR RUNNING // TOWER POWER RESTORED";
-            if (puzzle.SoloTestMode)
+            if (puzzle.SoloMode)
             {
                 if (kind == GeneratorActionKind.SafetyLever) return string.IsNullOrEmpty(s.holderId) ?
-                    "[ F ] LATCH LEVER DOWN // SOLO TEST" : "[ F ] RELEASE LEVER // SOLO TEST";
+                    "[ F ] LATCH LEVER DOWN" : "[ F ] RELEASE LEVER";
                 if (kind == GeneratorActionKind.Start) return s.starting ?
-                    "ENGINE STARTING // STAY AT START BUTTON" : "[ F ] START GENERATOR // SOLO TEST";
+                    "ENGINE STARTING // STAY AT START BUTTON" : "[ F ] START GENERATOR";
             }
             switch (kind)
             {

@@ -49,7 +49,7 @@ namespace VARadioSignal
             bool radio = Station == RadioStation.Radio;
             title.text = radio ? "EMERGENCY // FIELD RADIO" : "ROOFTOP // ANTENNA CONTROL";
             radioControls.SetActive(radio); antennaControls.SetActive(!radio);
-            mode.text = solo ? "SOLO EDITOR TEST // BOTH STATIONS STILL REQUIRED" : "CO-OP // ONE OPERATOR AT EACH STATION";
+            mode.text = solo ? "SOLO // ALIGN ANTENNA, THEN USE RADIO" : "CO-OP // ONE OPERATOR AT EACH STATION";
             if (snapshot == null) return;
             reading.text = radio ? snapshot.frequency.ToString("000.00", System.Globalization.CultureInfo.InvariantCulture) + " MHZ" :
                 "AZ " + snapshot.yaw.ToString("000") + " / EL " + snapshot.elevation.ToString("00");
@@ -61,7 +61,7 @@ namespace VARadioSignal
             stability.text = snapshot.phase == RadioPhase.Contact ? "CONTACT LOCKED // TRANSMIT READY" :
                 "STABLE " + snapshot.stableSeconds.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " / 3.0 SEC    TARGET 95%";
             partner.text = "RADIO: " + (string.IsNullOrEmpty(snapshot.radioActor) ? "UNATTENDED" : "OPERATOR READY") +
-                "     ANTENNA: " + (string.IsNullOrEmpty(snapshot.antennaActor) ? (solo && !string.IsNullOrEmpty(snapshot.antennaTunedBy) ? "SOLO SET" : "UNATTENDED") : "OPERATOR READY");
+                "     ANTENNA: " + (string.IsNullOrEmpty(snapshot.antennaActor) ? (solo && !string.IsNullOrEmpty(snapshot.antennaTunedBy) ? "ALIGNMENT SAVED" : "UNATTENDED") : "OPERATOR READY");
             transmit.interactable = radio && snapshot.phase == RadioPhase.Contact;
             if (Time.unscaledTime < feedbackUntil) return;
             status.color = snapshot.phase == RadioPhase.Contact ? Green : Amber;
@@ -69,6 +69,9 @@ namespace VARadioSignal
             else if (snapshot.phase >= RadioPhase.Rescue) status.text = "MOUNTAIN RESCUE INBOUND";
             else if (snapshot.phase == RadioPhase.Transmitting) status.text = "TRANSMITTING MAYDAY // KEEP THE CHANNEL OPEN";
             else if (snapshot.phase == RadioPhase.Contact) status.text = radio ? "CONTACT ESTABLISHED // PRESS ENTER TO TRANSMIT" : "CONTACT ESTABLISHED // PARTNER CAN TRANSMIT";
+            else if (solo) status.text = radio ?
+                (string.IsNullOrEmpty(snapshot.antennaTunedBy) ? "ALIGN THE ROOFTOP ANTENNA FIRST, THEN RETURN HERE" : "TUNE THE RESCUE CHANNEL // ANTENNA ALIGNMENT SAVED") :
+                "ALIGN TO THE RANGER BEARING, THEN CLOSE AND USE THE RADIO";
             else status.text = radio ? "TUNE THE RESCUE CHANNEL // PARTNER ALIGNS ANTENNA" : "ALIGN TO THE RANGER BEARING // WATCH SIGNAL STRENGTH";
         }
         private void Update() { if (IsOpen && feedbackUntil > 0 && Time.unscaledTime >= feedbackUntil) { feedbackUntil = 0; Refresh(); } }

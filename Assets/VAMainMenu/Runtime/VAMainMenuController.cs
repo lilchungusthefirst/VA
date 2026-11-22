@@ -32,6 +32,7 @@ namespace VAMainMenu
         [SerializeField] private CanvasGroup fade;
         private int selected;
         private bool loading;
+        private bool onlineMenuOpen;
         private AudioSource clickSource;
         private const float Width = 1672, Height = 941;
         private static readonly Color Normal = new Color32(210, 198, 214, 255);
@@ -47,7 +48,10 @@ namespace VAMainMenu
 
         private void Awake()
         {
+            VAGameMode.ResetToMenu();
             if (canvas == null) BuildView();
+            EnsureCredits();
+            ApplyCenteredLayout();
             Time.timeScale = 1f;
             AudioListener.pause = false;
             Cursor.lockState = CursorLockMode.None;
@@ -92,7 +96,7 @@ namespace VAMainMenu
         private void Update()
         {
             FitDesign();
-            if (loading) return;
+            if (loading || onlineMenuOpen) return;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             if (SettingsOpen && ((Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) ||
@@ -107,12 +111,57 @@ namespace VAMainMenu
             design.localScale = Vector3.one * Mathf.Max(.001f, fit);
         }
 
+        public void EnsureCredits()
+        {
+            if (design == null || design.Find("Creator Credit") != null) return;
+            var credit = Label("Creator Credit", design, 70, 882, Width - 140, 36, 25,
+                "Made by Efe Aksoy und Lysander Sieber");
+            credit.alignment = TextAnchor.MiddleCenter;
+            credit.color = new Color32(210, 198, 214, 255);
+            if (fade != null) credit.transform.SetSiblingIndex(fade.transform.GetSiblingIndex());
+        }
+
+        public void SetOnlineMenuVisible(bool visible)
+        {
+            onlineMenuOpen = visible;
+            mainGroup.SetActive(!visible);
+            if (!visible && EventSystem.current != null)
+            {
+                SelectMain(0);
+                EventSystem.current.SetSelectedGameObject(mainButtons[0].gameObject);
+            }
+        }
+
+        public void ApplyCenteredLayout()
+        {
+            if (canvas == null || design == null) return;
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            scaler.scaleFactor = 1f;
+            for (int i = 0; i < mainButtons.Length; i++)
+            {
+                var rect = mainButtons[i].GetComponent<RectTransform>();
+                rect.anchoredPosition = new Vector2((Width - 700f) * .5f, -(444 + i * 94));
+                rect.sizeDelta = new Vector2(700,82);
+                var label = mainLabels[i];
+                label.alignment = TextAnchor.MiddleCenter;
+                label.rectTransform.anchoredPosition = Vector2.zero;
+                label.rectTransform.sizeDelta = new Vector2(700,82);
+            }
+            // The authored settings panel's centre is 69 reference pixels to the right.
+            settingsGroup.GetComponent<RectTransform>().anchoredPosition = new Vector2(-69,0);
+            EnsureCredits();
+            Canvas.ForceUpdateCanvases();
+            FitDesign(); SelectMain(selected);
+        }
+
         public void SelectMain(int index)
         {
             if (loading || index < 0 || index >= mainButtons.Length) return;
             selected = index;
-            arrow.anchoredPosition = new Vector2(620, -(456 + index * 94));
             for (int i = 0; i < mainLabels.Length; i++) mainLabels[i].color = i == index ? Selected : Normal;
+            float textWidth = Mathf.Min(700, mainLabels[index].preferredWidth);
+            arrow.anchoredPosition = new Vector2(Width * .5f - textWidth * .5f - 68, -(456 + index * 94));
         }
 
         public void OpenSettings()
@@ -163,10 +212,11 @@ namespace VAMainMenu
             VAMultiplayer.VANetworkSession.Ensure().OpenMenu(this);
         }
 
-        // Retained for direct Editor testing of the original offline flow.
+        // Single-player uses the same intro, scene and puzzles without starting online services.
         public void StartOfflineGame()
         {
-            if (loading) return;
+            var session = VAMultiplayer.VANetworkSession.Instance;
+            if (loading || (session != null && !session.CanStartSinglePlayer)) return;
             PlayClick();
             if (string.IsNullOrEmpty(gameplayScenePath) || !Application.CanStreamedLevelBeLoaded(gameplayScenePath))
             {
@@ -174,6 +224,8 @@ namespace VAMainMenu
                 Debug.LogError("VA main menu: gameplay scene is missing from the build: " + gameplayScenePath, this);
                 return;
             }
+            VAGameMode.BeginSinglePlayer();
+            if (session != null) session.Menu.HideForGame();
             loading = true;
             VAMenuSettings.Save();
             foreach (var button in mainButtons) button.interactable = false;

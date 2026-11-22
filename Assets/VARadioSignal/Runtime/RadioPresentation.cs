@@ -193,7 +193,11 @@ namespace VARadioSignal
             {
                 float fade = snapshot.phase == RadioPhase.Fading ? 1f - Mathf.Clamp01((float)snapshot.phaseSeconds / 3f) : 1f;
                 bool rotor = rescue && snapshot.phase != RadioPhase.Complete;
-                SetLoop(rotorSource, rotorLoop, rotor, rotorVolume * fade);
+                // Leave room for the rescue voice, then restore the aircraft smoothly.
+                // The authority clock also gives reconnects a consistent mix.
+                float voiceMix = rescueVoiceClip != null && snapshot.phase == RadioPhase.Rescue
+                    ? Mathf.SmoothStep(.3f, 1f, Mathf.InverseLerp(rescueVoiceClip.length, rescueVoiceClip.length + 1.25f, snapshot.phaseSeconds)) : 1f;
+                SetLoop(rotorSource, rotorLoop, rotor, rotorVolume * fade * voiceMix);
             }
             UpdateOverlay();
         }
@@ -214,7 +218,7 @@ namespace VARadioSignal
         private void UpdateOverlay()
         {
             bool ending = IsEnding;
-            bool response = snapshot != null && snapshot.phase == RadioPhase.Rescue && snapshot.phaseSeconds < 9;
+            bool response = snapshot != null && snapshot.phase == RadioPhase.Rescue && snapshot.phaseSeconds < Mathf.Max(9f, rescueVoiceClip != null ? rescueVoiceClip.length : 0f);
             if (!ending && !response)
             {
                 if (overlayCanvas != null) overlayCanvas.SetActive(false);
@@ -227,7 +231,7 @@ namespace VARadioSignal
             fadeShade.alpha = !ending ? 0f : snapshot.phase == RadioPhase.Complete
                 ? 1f : Mathf.Clamp01(snapshot.phaseSeconds / RadioModel.FadeDuration);
             endingPanel.SetActive(snapshot.phase == RadioPhase.Complete);
-            if (soloLabel != null) soloLabel.SetActive(puzzle != null && puzzle.SoloTestMode);
+            if (soloLabel != null) soloLabel.SetActive(Application.isEditor && VAMainMenu.VAGameMode.Current == VAMainMenu.VAGameMode.Mode.Menu && puzzle != null && puzzle.SoloMode);
         }
 
         private void EnsureOverlay()
@@ -278,7 +282,7 @@ namespace VARadioSignal
             UILabel("Signal received", ending, new Vector2(0, 174), new Vector2(800, 42), "SIGNAL RECEIVED", 3, Green);
             UILabel("You made it", ending, new Vector2(0, 75), new Vector2(840, 90), "YOU MADE IT", 8, Cream);
             UILabel("Mountain rescue", ending, new Vector2(0, -27), new Vector2(800, 36), "MOUNTAIN RESCUE", 3, Cream);
-            UILabel("Survivors extracted", ending, new Vector2(0, -77), new Vector2(840, 30), "BOTH SURVIVORS EXTRACTED", 2, Cream);
+            UILabel("Survivors extracted", ending, new Vector2(0, -77), new Vector2(840, 30), VAMainMenu.VAGameMode.IsSinglePlayer ? "SURVIVOR EXTRACTED" : "BOTH SURVIVORS EXTRACTED", 2, Cream);
             UILabel("End of transmission", ending, new Vector2(0, -174), new Vector2(800, 28), "END OF TRANSMISSION", 2, Green);
             UIBlock(UIRect("Lower rule", ending, new Vector2(0, -218), new Vector2(720, 3)), Green);
             soloLabel = UILabel("Solo test", ending, new Vector2(0, -260), new Vector2(800, 20), "SOLO EDITOR TEST", 1, Green).gameObject;
@@ -334,3 +338,4 @@ namespace VARadioSignal
         }
     }
 }
+

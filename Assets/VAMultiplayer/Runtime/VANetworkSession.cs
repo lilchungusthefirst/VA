@@ -27,6 +27,7 @@ namespace VAMultiplayer
         public Stage State { get; private set; }
         public bool IsHost { get; private set; }
         public bool IsOnline => State != Stage.Idle;
+        public bool CanStartSinglePlayer => !closing && State == Stage.Idle;
         public bool PartnerConnected { get; private set; }
         public bool MatchStarted { get; private set; }
         public bool GuestReady { get; private set; }
@@ -114,6 +115,7 @@ namespace VAMultiplayer
         public async Task HostAsync(bool directTest = false, ushort port = 7777)
         {
             if (closing || State == Stage.Connecting || State == Stage.Lobby || MatchStarted) return;
+            VAGameMode.BeginCooperative();
             int attempt = ++operation; Error = ""; State = Stage.Connecting; IsHost = true; TestMode = Debug.isDebugBuild && (directTest || CommandLine("-va-network-test") == "1");
             intentionalShutdown = true; connectDeadline = 0;
             Notify("Creating your private session...");
@@ -144,6 +146,7 @@ namespace VAMultiplayer
             if (closing || State == Stage.Connecting) return;
             code = (code ?? "").Trim().ToUpperInvariant();
             if (!directTest && !ValidCode(code)) { SetError("Enter the join code from your host."); return; }
+            VAGameMode.BeginCooperative();
             int attempt = ++operation; Error = ""; State = Stage.Connecting; IsHost = false; TestMode = Debug.isDebugBuild && (directTest || CommandLine("-va-network-test") == "1");
             connectDeadline = 0;
             JoinCode = code; localToken = reconnect ? PlayerPrefs.GetString(TokenKey, "") : "";
@@ -407,6 +410,7 @@ namespace VAMultiplayer
             if (Network != null && Network.IsListening) Network.Shutdown();
             callbacksReady = false; Application.runInBackground = wasBackground;
             closing = false;
+            Notify();
             if (goToMenu) { Menu.HideForGame(); SceneManager.LoadSceneAsync(Config.menuScene); }
         }
         public void SimulateDisconnectForTest()

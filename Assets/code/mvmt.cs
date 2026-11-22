@@ -147,8 +147,12 @@ public class mvmt : MonoBehaviour
     void Update()
     {
         Vector2 lookInput = controls.Pbody.Look.ReadValue<Vector2>();
-        MouseX = lookInput.x * sens * Time.deltaTime;
-        MouseY = lookInput.y * sens * Time.deltaTime;
+        // Pointer delta already measures this frame's travel. Preserve the former
+        // 60 FPS sensitivity without making the same mouse movement depend on FPS.
+        // Sticks remain a rate input and still integrate over elapsed time.
+        float lookTime = controls.Pbody.Look.activeControl?.device is Pointer ? 1f / 60f : Time.deltaTime;
+        MouseX = lookInput.x * sens * lookTime;
+        MouseY = lookInput.y * sens * lookTime;
         yRotation = Mathf.Clamp(yRotation - MouseY, -90f, 90f);
         if (cam == null) return;
         switch (isClimbing)

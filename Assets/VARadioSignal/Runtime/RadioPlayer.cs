@@ -34,6 +34,8 @@ namespace VARadioSignal
         private bool cameraSaved;
         private Renderer[] heldRenderers;
         private bool[] rendererStates;
+        private Canvas[] gameplayCanvases;
+        private bool[] canvasStates;
 
         private void OnEnable()
         {
@@ -54,7 +56,7 @@ namespace VARadioSignal
             if (result != RadioResult.Accepted && result != RadioResult.Pending)
             { modalBridge.Release(); return false; }
             active = source; openedFrame = Time.frameCount; heartbeatAt = Time.unscaledTime + .25f;
-            ui.Show(source.station, puzzle.SoloTestMode); ui.SetSnapshot(puzzle.Snapshot);
+            ui.Show(source.station, puzzle.SoloMode); ui.SetSnapshot(puzzle.Snapshot);
             if (result == RadioResult.Pending) ui.SetStatus("WAITING FOR HOST...");
             return true;
         }
@@ -142,12 +144,24 @@ namespace VARadioSignal
             if (cinematic) return;
             bool held = modalBridge != null && modalBridge.IsHeld;
             cinematic = true; Close(); releasing = false;
+            // Keep diegetic world labels and high-order pause/network/ending overlays.
+            // Disable only rendering, so HUD behaviour and health continue normally.
+            gameplayCanvases = FindObjectsByType<Canvas>(FindObjectsInactive.Include);
+            canvasStates = new bool[gameplayCanvases.Length];
+            for (int i = 0; i < gameplayCanvases.Length; i++)
+            {
+                var canvas = gameplayCanvases[i];
+                if (canvas.renderMode == RenderMode.WorldSpace || canvas.sortingOrder >= 32000)
+                { gameplayCanvases[i] = null; continue; }
+                canvasStates[i] = canvas.enabled;
+                canvas.enabled = false;
+            }
             if (!held && modalBridge != null) modalBridge.TryAcquire();
             if (rescueView != null && interactor != null && interactor.playerCamera != null)
             {
                 var cam = interactor.playerCamera.transform;
                 cameraPosition = cam.localPosition; cameraRotation = cam.localRotation; cameraSaved = true;
-                heldRenderers = cam.GetComponentsInChildren<Renderer>(true);
+                heldRenderers = modalBridge != null && modalBridge.movement != null ? modalBridge.movement.GetComponentsInChildren<Renderer>(true) : cam.GetComponentsInChildren<Renderer>(true);
                 rendererStates = new bool[heldRenderers.Length];
                 for (int n = 0; n < heldRenderers.Length; n++)
                 { rendererStates[n] = heldRenderers[n].enabled; heldRenderers[n].enabled = false; }
@@ -161,6 +175,10 @@ namespace VARadioSignal
         }
         private void EndCinematic()
         {
+            if (gameplayCanvases != null && canvasStates != null)
+                for (int i = 0; i < gameplayCanvases.Length; i++)
+                    if (gameplayCanvases[i] != null) gameplayCanvases[i].enabled = canvasStates[i];
+            gameplayCanvases = null; canvasStates = null;
             if (cameraSaved && interactor != null && interactor.playerCamera != null)
             { interactor.playerCamera.transform.localPosition = cameraPosition; interactor.playerCamera.transform.localRotation = cameraRotation; }
             if (heldRenderers != null && rendererStates != null)
@@ -216,3 +234,4 @@ namespace VARadioSignal
         }
     }
 }
+

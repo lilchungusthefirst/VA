@@ -80,9 +80,11 @@ namespace VAPause
             {
                 if(!isActiveAndEnabled || overlay==null || IsOpen || ownsPause || IsLeaving || release!=null || Time.timeScale<=0 || movement==null)return false;
                 if(backpack!=null&&backpack.IsOpen)return false;
-                // Let an existing modal consume Escape and finish its key-release cleanup first.
-                if(FindObjectsByType<VAGameplayBridge>().Any(b=>b.IsHeld))return false;
-                bool terminal=(health!=null&&health.IsUnconscious)||(rescue!=null&&rescue.Snapshot.phase==RadioPhase.Complete);
+                bool complete=rescue!=null&&rescue.Snapshot.phase==RadioPhase.Complete;
+                // The completed rescue intentionally retains its cinematic camera/input lock.
+                // Other active modals still consume Escape before the pause menu.
+                if(!complete&&FindObjectsByType<VAGameplayBridge>().Any(b=>b.IsHeld))return false;
+                bool terminal=(health!=null&&health.IsUnconscious)||complete;
                 if(!terminal && (!movement.isActiveAndEnabled || hotbar==null || !hotbar.inputEnabled))return false;
                 if(rescue!=null && rescue.Snapshot.phase>=RadioPhase.Rescue && rescue.Snapshot.phase<RadioPhase.Complete)return false;
                 return true;

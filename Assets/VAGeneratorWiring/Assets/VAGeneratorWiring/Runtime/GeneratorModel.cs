@@ -59,6 +59,10 @@ namespace VAGeneratorWiring
         private readonly bool soloTesting;
         public bool SoloTesting => soloTesting;
         public GeneratorSnapshot Snapshot => state.Copy();
+        internal long Revision => state.revision;
+        internal string HolderId => state.holderId;
+        internal string StarterId => state.starterId;
+        internal bool Starting => state.starting;
 
         public GeneratorModel(string puzzleId, string sessionId, bool soloTesting = false)
         {

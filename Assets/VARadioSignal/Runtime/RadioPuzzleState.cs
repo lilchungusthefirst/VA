@@ -12,8 +12,8 @@ namespace VARadioSignal
         public bool isAuthority = true;
         public GeneratorRadioPower powerGate;
         public RadioAction radioStation, antennaStation;
-        [Header("Explicit Editor-only solo test")]
-        [Tooltip("Set before Play. Allows one player to tune antenna, close it, then tune/transmit at the radio. Still requires real generator power, actual tuning and three seconds at 95% signal. Ignored in builds.")]
+        [Header("Editor preview override")]
+        [Tooltip("For direct Editor map previews only. Menu-selected mode takes priority. Solo play retains antenna alignment while you return to the radio; power and stable signal are still required.")]
         public bool soloTesting;
         public event Action<RadioSnapshot> StateChanged;
         public event Action<RadioPlayer, RadioRequest> RequestRaised;
@@ -28,14 +28,14 @@ namespace VARadioSignal
         private readonly Dictionary<string, RadioPlayer> actors = new Dictionary<string, RadioPlayer>();
         private readonly Dictionary<string, long> localSequences = new Dictionary<string, long>();
         public RadioSnapshot Snapshot { get { EnsureModel(); return model.Snapshot; } }
-        public bool SoloTestMode => isAuthority && Application.isEditor && model != null && model.SoloTesting;
+        public bool SoloMode => isAuthority && model != null && model.SoloTesting;
         private double Now => Time.timeAsDouble;
 
         private void Awake() => EnsureModel();
         private void EnsureModel()
         {
             if (model == null) model = new RadioModel(puzzleId, Guid.NewGuid().ToString("N"),
-                isAuthority && Application.isEditor && soloTesting);
+                isAuthority && VAMainMenu.VAGameMode.UseSoloPuzzles(soloTesting));
         }
         private void OnEnable()
         {
@@ -89,9 +89,9 @@ namespace VARadioSignal
         {
             if (!isAuthority) return;
             EnsureModel();
-            long before = model.Snapshot.revision;
+            long before = model.Revision;
             ValidateParticipants(); SyncPower(); model.Tick(Now);
-            if (model.Snapshot.revision != before) Publish(false);
+            if (model.Revision != before) Publish(false);
         }
         private void SyncPower()
         {
@@ -100,17 +100,17 @@ namespace VARadioSignal
         }
         private void ValidateParticipants()
         {
-            var s = model.Snapshot;
-            if (s.phase >= RadioPhase.Rescue) return;
-            if (s.radioActor.Length > 0 && (!actors.TryGetValue(s.radioActor, out var radio) || !ValidateWorldActor(radio, RadioStation.Radio)))
-                model.ReleaseActor(s.radioActor);
-            s = model.Snapshot;
-            if (s.antennaActor.Length > 0 && (!actors.TryGetValue(s.antennaActor, out var antenna) || !ValidateWorldActor(antenna, RadioStation.Antenna)))
-                model.ReleaseActor(s.antennaActor);
-            s = model.Snapshot;
-            if (SoloTestMode && s.antennaTunedBy.Length > 0 &&
-                (!actors.TryGetValue(s.antennaTunedBy, out var retained) || !SoloActorAlive(retained)))
-                model.ReleaseActor(s.antennaTunedBy);
+            if (model.Phase >= RadioPhase.Rescue) return;
+            string radioId = model.RadioActor;
+            if (radioId.Length > 0 && (!actors.TryGetValue(radioId, out var radio) || !ValidateWorldActor(radio, RadioStation.Radio)))
+                model.ReleaseActor(radioId);
+            string antennaId = model.AntennaActor;
+            if (antennaId.Length > 0 && (!actors.TryGetValue(antennaId, out var antenna) || !ValidateWorldActor(antenna, RadioStation.Antenna)))
+                model.ReleaseActor(antennaId);
+            string retainedId = model.AntennaTunedBy;
+            if (SoloMode && retainedId.Length > 0 &&
+                (!actors.TryGetValue(retainedId, out var retained) || !SoloActorAlive(retained)))
+                model.ReleaseActor(retainedId);
         }
         private static bool SoloActorAlive(RadioPlayer actor)
         {
@@ -160,12 +160,12 @@ namespace VARadioSignal
                 !actors.TryGetValue(actor.actorId, out var registered) || registered != actor) return RadioResult.Unavailable;
             EnsureModel();
             if (request == null) return Report(actor.actorId, RadioResult.Invalid);
-            long before = model.Snapshot.revision;
+            long before = model.Revision;
             ValidateParticipants(); SyncPower();
             RadioResult result;
             if (request.kind != RadioCommandKind.End && !ValidateWorldActor(actor, request.station)) result = RadioResult.Unavailable;
             else result = model.Apply(request, actor.actorId, Now);
-            if (model.Snapshot.revision != before) Publish(false);
+            if (model.Revision != before) Publish(false);
             return Report(actor.actorId, result);
         }
 
@@ -197,7 +197,7 @@ namespace VARadioSignal
         {
             if (isAuthority) return false;
             EnsureModel();
-            long before = model.Snapshot.revision;
+            long before = model.Revision;
             if (!model.ApplyReplica(snapshot, out string error)) { LastError = error; return false; }
             // Ordered transport updates can span authority ticks without being a reconnect baseline.
             bool baseline = !HasReplicaBaseline || (!continuousDelivery && snapshot.revision > before + 1);

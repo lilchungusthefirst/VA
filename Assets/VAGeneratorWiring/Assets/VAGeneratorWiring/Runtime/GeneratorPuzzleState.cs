@@ -10,8 +10,8 @@ namespace VAGeneratorWiring
     {
         public string puzzleId = "generator-01";
         public bool isAuthority = true;
-        [Header("Temporary solo testing")]
-        [Tooltip("Set before Play. In the Unity Editor, F toggles a latched lever and the same player may start. Turn off for two-player testing. Ignored in builds.")]
+        [Header("Editor preview override")]
+        [Tooltip("For direct Editor map previews only. The menu-selected Single Player or Play Together mode takes priority. Solo play latches the lever and lets the same player start.")]
         public bool soloTesting = true;
         public LanternPuzzleState lanternPuzzle;
         public GeneratorAction[] targets = Array.Empty<GeneratorAction>();
@@ -27,14 +27,14 @@ namespace VAGeneratorWiring
         private GeneratorModel model;
         private readonly Dictionary<string, GeneratorPlayer> actors = new Dictionary<string, GeneratorPlayer>();
         public GeneratorSnapshot Snapshot { get { EnsureModel(); return model.Snapshot; } }
-        public bool SoloTestMode => isAuthority && Application.isEditor && model != null && model.SoloTesting;
+        public bool SoloMode => isAuthority && model != null && model.SoloTesting;
         private double Now => Time.timeAsDouble;
 
         private void Awake() { EnsureModel(); }
         private void EnsureModel()
         {
             if (model == null) model = new GeneratorModel(puzzleId, Guid.NewGuid().ToString("N"),
-                isAuthority && Application.isEditor && soloTesting);
+                isAuthority && VAMainMenu.VAGameMode.UseSoloPuzzles(soloTesting));
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -83,14 +83,14 @@ namespace VAGeneratorWiring
 
         private void ValidateParticipants()
         {
-            var s = model.Snapshot;
-            if (!string.IsNullOrEmpty(s.holderId) &&
-                (!actors.TryGetValue(s.holderId, out var holder) || !ValidLeverHolder(holder)))
-                if (model.ReleaseActor(s.holderId)) Publish(false);
-            s = model.Snapshot;
-            if (s.starting && (!actors.TryGetValue(s.starterId, out var starter) ||
+            string holderId = model.HolderId;
+            if (!string.IsNullOrEmpty(holderId) &&
+                (!actors.TryGetValue(holderId, out var holder) || !ValidLeverHolder(holder)))
+                if (model.ReleaseActor(holderId)) Publish(false);
+            string starterId = model.StarterId;
+            if (model.Starting && (!actors.TryGetValue(starterId, out var starter) ||
                 !ValidateWorldActor(starter, GeneratorCommandKind.Start)))
-                if (model.ReleaseActor(s.starterId)) Publish(false);
+                if (model.ReleaseActor(starterId)) Publish(false);
         }
 
         public GeneratorResult Request(GeneratorPlayer actor, GeneratorCommandKind kind, int wire = -1, int terminal = -1)
@@ -133,11 +133,11 @@ namespace VAGeneratorWiring
             }
             var rewards = lanternPuzzle != null && lanternPuzzle.isAuthority && !lanternPuzzle.CommandsBlocked
                 ? lanternPuzzle.Snapshot : null;
-            long before = model.Snapshot.revision;
+            long before = model.Revision;
             var result = model.Apply(request, actor.actorId, Now,
                 rewards != null && rewards.HasReward(LanternPuzzleModel.Fuse),
                 rewards != null && rewards.HasReward(LanternPuzzleModel.WireSpool));
-            if (model.Snapshot.revision != before) Publish(false);
+            if (model.Revision != before) Publish(false);
             return Report(actor.actorId, result);
         }
 
@@ -155,8 +155,8 @@ namespace VAGeneratorWiring
 
         private bool ValidLeverHolder(GeneratorPlayer actor)
         {
-            if (!SoloTestMode) return ValidateWorldActor(actor, GeneratorCommandKind.Heartbeat);
-            // A latched test lever allows walking/jumping away; death/despawn still releases it.
+            if (!SoloMode) return ValidateWorldActor(actor, GeneratorCommandKind.Heartbeat);
+            // A latched solo lever allows walking/jumping away; death/despawn still releases it.
             return actor != null && actor.localOwner && actor.isActiveAndEnabled &&
                 actor.interactor != null && actor.interactor.gameplay != null &&
                 actor.interactor.gameplay.health != null && actor.interactor.gameplay.health.isActiveAndEnabled &&
@@ -186,7 +186,7 @@ namespace VAGeneratorWiring
         {
             if (isAuthority) return false;
             EnsureModel();
-            long before = model.Snapshot.revision;
+            long before = model.Revision;
             if (!model.ApplyReplica(snapshot, out string error)) { LastError = error; return false; }
             // Ordered transport updates can span authority ticks without being a reconnect baseline.
             bool baseline = !HasReplicaBaseline || (!continuousDelivery && snapshot.revision > before + 1);

@@ -113,11 +113,11 @@ namespace VALanternSymbols
             canvasObject.SetActive(visible);
             if (!visible) return;
             Layout(inventoryOpen, inventory);
-            heading.text = inventoryOpen ? "SHARED GENERATOR PARTS" : nearCave ? "LANTERN SYMBOLS" : "GENERATOR PARTS";
-            progress.text = inventoryOpen || !nearCave ? "SHARED WITH BOTH PLAYERS" :
+            heading.text = inventoryOpen ? (VAMainMenu.VAGameMode.IsSinglePlayer ? "GENERATOR PARTS" : "SHARED GENERATOR PARTS") : nearCave ? "LANTERN SYMBOLS" : "GENERATOR PARTS";
+            progress.text = inventoryOpen || !nearCave ? (VAMainMenu.VAGameMode.IsSinglePlayer ? "KEPT FOR YOUR GENERATOR" : "SHARED WITH BOTH PLAYERS") :
                 state.solved ? "[X] STONE SEAL OPEN" : "SEQUENCE: " + state.progress + " / 4";
             bool selected = held != null && held.hotbar != null && held.hotbar.SelectedItem == held.lanternItem;
-            equipment.text = inventoryOpen ? "QUEST ITEMS - NO SLOT COST" : !nearCave ? "TAB TO VIEW SHARED ITEMS" :
+            equipment.text = inventoryOpen ? "QUEST ITEMS - NO SLOT COST" : !nearCave ? (VAMainMenu.VAGameMode.IsSinglePlayer ? "TAB TO VIEW QUEST ITEMS" : "TAB TO VIEW SHARED ITEMS") :
                 selected ? (lantern.IsOn ? "[ E ] LANTERN ON" : "[ E ] LANTERN OFF") : "SELECT LANTERN, THEN E";
             for (int i = 0; i < 2; i++)
             {

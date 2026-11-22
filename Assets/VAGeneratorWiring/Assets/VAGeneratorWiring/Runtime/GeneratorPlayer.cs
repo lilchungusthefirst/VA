@@ -47,19 +47,19 @@ namespace VAGeneratorWiring
             if (!s.fuseInstalled || !s.spoolInstalled) { Feedback(actorId, GeneratorResult.MissingParts); return; }
             if (!modalBridge.TryAcquire()) return;
             panel = source; openedFrame = Time.frameCount;
-            wiringUI.SoloTestMode = puzzle.SoloTestMode;
+            wiringUI.SoloMode = puzzle.SoloMode;
             wiringUI.Show(); wiringUI.SetSnapshot(s);
         }
         public void BeginSafetyHold(GeneratorAction source)
         {
             if (!localOwner || !registered || IsBusy || source == null) return;
-            if (puzzle.SoloTestMode)
+            if (puzzle.SoloMode)
             {
                 bool latchedByMe = puzzle.Snapshot.holderId == actorId;
                 var soloResult = puzzle.Request(this, latchedByMe ? GeneratorCommandKind.EndHold : GeneratorCommandKind.BeginHold);
                 if (soloResult == GeneratorResult.Accepted)
                 {
-                    message = latchedByMe ? "SOLO TEST // LEVER RELEASED" : "SOLO TEST // LEVER LATCHED - WALK TO START";
+                    message = latchedByMe ? "LEVER RELEASED" : "LEVER LATCHED - WALK TO START";
                     messageUntil = Time.unscaledTime + 4f;
                 }
                 // No held-input session: releasing F and moving away must not unlatch it.
@@ -147,13 +147,14 @@ namespace VAGeneratorWiring
                 case GeneratorResult.AlreadyDone: message = "ALREADY INSTALLED / COMPLETE"; break;
                 case GeneratorResult.MissingParts: message = "COLLECT FUSE + WIRE SPOOL FROM THE LANTERN CAVE"; break;
                 case GeneratorResult.WrongWire: message = "WRONG TERMINAL // WIRES RESET"; break;
-                case GeneratorResult.HoldTooShort: message = puzzle != null && puzzle.SoloTestMode ?
-                    "SOLO TEST // WAIT 1.5 SECONDS AFTER LATCHING THE LEVER" : "PARTNER MUST HOLD THE LEVER FOR 1.5 SECONDS"; break;
+                case GeneratorResult.HoldTooShort: message = puzzle != null && puzzle.SoloMode ?
+                    "WAIT 1.5 SECONDS AFTER LATCHING THE LEVER" : "PARTNER MUST HOLD THE LEVER FOR 1.5 SECONDS"; break;
                 case GeneratorResult.NeedPartner: message = "A DIFFERENT PLAYER MUST PRESS START"; break;
                 case GeneratorResult.Pending: message = "WAITING FOR HOST..."; break;
                 case GeneratorResult.Stale: message = "STATE CHANGED // TRY AGAIN"; break;
                 case GeneratorResult.Busy: message = "LEVER IN USE / ENGINE STARTING"; break;
-                case GeneratorResult.NotReady: message = "INSTALL PARTS, CONNECT WIRES, THEN HOLD SAFETY LEVER"; break;
+                case GeneratorResult.NotReady: message = puzzle != null && puzzle.SoloMode ?
+                    "INSTALL PARTS, CONNECT WIRES, THEN LATCH SAFETY LEVER" : "INSTALL PARTS, CONNECT WIRES, THEN HOLD SAFETY LEVER"; break;
                 default: message = "ACTION UNAVAILABLE // CHECK CONNECTION AND DISTANCE"; break;
             }
             messageUntil = Time.unscaledTime + 3.5f;

@@ -84,7 +84,7 @@ namespace VAGeneratorWiring
             if (lever != null)
             {
                 float angle = previous != null && (!string.IsNullOrEmpty(previous.holderId) ||
-                    (previous.powered && puzzle != null && puzzle.SoloTestMode)) ? -55 : 0;
+                    (previous.powered && puzzle != null && puzzle.SoloMode)) ? -55 : 0;
                 lever.localRotation = Quaternion.Slerp(lever.localRotation, Quaternion.Euler(leverRest + new Vector3(angle, 0, 0)), Time.deltaTime * 14);
             }
         }
