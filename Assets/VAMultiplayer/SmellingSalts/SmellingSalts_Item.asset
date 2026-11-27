@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SmellingSalts_Item
   m_EditorClassIdentifier: Assembly-CSharp::item_behaviour
   itemName: Smelling Salts
-  icon: {fileID: 21300000, guid: 2386d995caf8da74db1dda21e82c7e61, type: 2}
+  icon: {fileID: 21300000, guid: 15c16fbec447ad245a2c4646ac8e2ecc, type: 3}
   maxStack: 1
   iPrefrab: {fileID: 2528251978205502705, guid: 70d98e87e0ba9d64987702d66a6ff7f9, type: 3}
   handHeld: {fileID: 0}
